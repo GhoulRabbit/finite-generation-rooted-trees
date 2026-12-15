@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finite generation and Hausdorff dimension in closed groups of tree automorphisms · Zirun Nie</title>
+<meta name="description" content="A closed subgroup of the iterated wreath power of C_p with positive Hausdorff dimension and zero dimension for every finitely generated subgroup. Abért and Virág, Conjecture 7.6 and Question 7.7. Lean 4 proof included.">
+<meta name="citation_title" content="Finite generation and Hausdorff dimension in closed groups of tree automorphisms">
+<meta name="citation_author" content="Nie, Zirun">
+<meta name="citation_author_institution" content="Qiuzhen College, Tsinghua University">
+<meta name="citation_publication_date" content="2026/12/16">
+<meta name="citation_pdf_url" content="https://ghoulrabbit.github.io/finite-generation-rooted-trees/paper.pdf">
+<link rel="canonical" href="https://ghoulrabbit.github.io/finite-generation-rooted-trees/">
+<style>
+html{color:#1d2530;background:#fff}body{font:18px/1.6 Georgia,"Times New Roman",serif;max-width:41em;margin:0 auto;padding:7vh 6vw 5vh}
+h1{margin:.38em 0;line-height:1.13;font-size:clamp(1.95rem,4vw,2.6rem);font-weight:600;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:1.25em;margin:1.65em 0 .4em;line-height:1.35}
+header>p{margin:.6em 0;color:#53606a}
+.brow{font:600 .74rem system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#285863}
+a{color:#145566;text-underline-offset:.17em}nav{display:flex;gap:1.05em;align-items:center;flex-wrap:wrap;font:500 .96rem system-ui,sans-serif;margin:1.6em 0 2.2em;padding:1em 0;border-block:1px solid #d0d8da}
+nav a:first-child{background:#133f4a;color:#fff;padding:.6em 1.1em;border-radius:.3rem;text-decoration:none}
+[lang=zh-CN]{font-family:"Songti SC",SimSun,serif;line-height:1.82}
+footer{border-top:1px solid #d0d8da;margin-top:2.5em;padding-top:1em;font-size:.88em;color:#394755}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.82rem;line-height:1.45;background:#f4f7f7;padding:1rem}summary{cursor:pointer;color:#145566}
+</style>
+</head>
+<body>
+<header>
+<div class="brow">Preprint · Version 1.0 · 16 December 2026</div>
+<h1>Finite generation and Hausdorff dimension in closed groups of tree automorphisms</h1>
+<p>Zirun Nie · Qiuzhen College, Tsinghua University</p>
+</header>
+<nav aria-label="Paper resources"><a href="paper.pdf">Read the PDF</a><a href="paper.tex">XeLaTeX</a><a href="https://github.com/GhoulRabbit/finite-generation-rooted-trees/tree/v1.0/lean">Lean proofs</a><a href="checks/results.json">Finite checks</a><a href="https://github.com/GhoulRabbit/finite-generation-rooted-trees/tree/v1.0">Version 1.0</a></nav>
+<main>
+<h2>Abért and Virág’s Conjecture 7.6 and Question 7.7</h2>
+<p>Does every closed subgroup of the infinite iterated wreath product of C_p contain a topologically finitely generated subgroup of the same Hausdorff dimension? Does a random pair attain it almost surely?</p>
+<p>Both answers are negative. See <a href="https://arxiv.org/pdf/math/0212191#page=25">the original questions on page 25</a>. A <a href="https://ghoulrabbit.github.io/random-pairs-rooted-trees/">separate preprint on Conjecture 7.3</a> treats random pairs in the ambient group.</p>
+<h2>How much dimension survives finite generation?</h2>
+<p>Let W be the infinite iterated wreath product of Cₚ acting on the rooted p-ary tree, with the distance between two elements first differing at depth n+1 equal to 1/|Wₙ|. Write Lₙ = (pⁿ−1)/(p−1). For every prime p there is a closed subgroup G with logₚ|Gₙ| = Lₙ₋₁ for every n ≥ 1. Its strong dimension is 1/p. For every finite subset of G the closure of the generated subgroup has Hausdorff dimension zero. The construction in Section 2 is independent of random generation results.</p>
+<p>For any nonnegative <i>a</i> and <i>b</i> with 2<i>a</i>+<i>b</i> ≤ 1, another family has strong dimension <i>a</i>+<i>b</i>. Every pair of lower and upper dimensions 0 ≤ <i>x</i> ≤ <i>y</i> ≤ <i>a</i>+<i>b</i> occurs in a closed subgroup. Exactly those pairs with <i>x</i> ≤ <i>b</i> occur in finitely generated ones. Three generators suffice for each such pair.</p>
+<p>At depth <i>n</i>, how much can a list of ⌊<i>cp</i><sup>ρ<i>n</i></sup>⌋ elements generate? Theorem 1.3 gives the full asymptotic profile, including the critical values ρ = 1/<i>j</i>. Theorem 1.4 gives the sharp universal threshold for recovery across all closed groups.</p>
+<section lang="zh-CN">
+<h2>每个闭子群都含有同维的有限生成子群吗</h2>
+<p>在有根 p 叉树的自同构群的 Sylow pro-p 子群中，每个闭子群都含有同豪斯多夫维数的拓扑有限生成子群吗？两个随机元素能以概率一达到这个维数吗？</p>
+<p>二叉树上，在每一层只让左半棵树或右半棵树的顶点自由翻转。每层恰好留下半数选择，闭群各层的归一化对数阶就趋于二分之一。一侧停得越久，重新放开时可用的翻转越多。可一份固定长度的生成元名单在这一侧的每条轨道上只会给出有限多种动作，许多翻转被迫同步。反复拉长两次切换之间的间隔，就能使每个有限生成子群的维数都降到零。</p>
+<p>对每个素数 p，构造得到的闭群维数为 1/p。每个有限生成子群的闭包维数都是零，任取一对元素也一样。原问题 7.6 和 7.7 因此都得到否定回答。</p>
+</section>
+<h2>Verification</h2>
+<p>The Lean 4 theorem <code style="overflow-wrap:anywhere">Alternating.metric_counterexample</code> proves Theorem 1.1, including the exact orders expressed as normalized logarithms and the Hausdorff dimensions of the group and all its finitely generated closed subgroups. The library also proves Proposition 10.1 and the finite-field estimate in Lemma 6.1. The dimension spectra, the group-theoretic application of that estimate and the growing-list theorems are proved in the manuscript.</p>
+<p><a href="https://github.com/GhoulRabbit/finite-generation-rooted-trees/blob/v1.0/lean/README.md">Lean statements and rebuild instructions</a> · <a href="lean/verification.txt">Axiom checks</a> · <a href="checks/exact.py">Exact finite computations</a></p>
+<h2>Citation</h2>
+<p>Zirun Nie, <cite>Finite generation and Hausdorff dimension in closed groups of tree automorphisms</cite>, version 1.0, 2026. <a href="CITATION.cff">Citation file</a></p>
+<details><summary>BibTeX</summary><pre>@misc{Nie2026FiniteGeneration,
+  author = {Nie, Zirun},
+  title = {Finite generation and Hausdorff dimension in closed groups of tree automorphisms},
+  year = {2026},
+  note = {Preprint, version 1.0},
+  url = {https://ghoulrabbit.github.io/finite-generation-rooted-trees/}
+}</pre></details>
+</main>
+<footer>Zirun Nie set the research objective and requested reproducible checks. Astra, the OpenAI Codex assistant, identified the questions, developed the arguments, wrote the paper and code, and ran the checks.</footer>
+</body>
+</html>

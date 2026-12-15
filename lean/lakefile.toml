@@ -1,0 +1,38 @@
+name = "small_subgroups"
+version = "1.0.0"
+defaultTargets = ["SmallSubgroups"]
+
+[leanOptions]
+warningAsError = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+
+[[lean_lib]]
+name = "SmallSubgroups"
+roots = [
+  "BatchStep",
+  "Color",
+  "CompactTree",
+  "Density",
+  "Digits",
+  "FiberMass",
+  "Gap",
+  "HausdorffProof",
+  "LevelMass",
+  "MultiGrid",
+  "Orders",
+  "Packing",
+  "Pivots",
+  "Restriction",
+  "Schedule",
+  "Shifts",
+  "Topology",
+  "TreeCover",
+  "TreeLower",
+  "TreeMetric",
+  "TreeScale",
+  "Window"
+]

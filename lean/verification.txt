@@ -1,0 +1,140 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+All local modules rebuilt in an empty object directory.
+Dependency and toolchain pins are in lakefile.toml and lean-toolchain.
+Compiler option: -DwarningAsError=true
+
+BatchStep.lean  SHA-256 77aee172b90de5d2d52e39cc13bbc238abcd02fd7f66d5096e8774ecc7e6243e
+  Batch.fiber_sum_bound [Classical.choice, Quot.sound, propext]
+  Batch.next_batch [Classical.choice, Quot.sound, propext]
+Color.lean  SHA-256 85f1696190eebb713c150da45bb4d284493f334b7de73fed508622af5ec217a6
+  Alternating.color_closed [Quot.sound, propext]
+  Alternating.join_zero [propext]
+  Alternating.tail_join [Quot.sound, propext]
+  Alternating.join_tail [Quot.sound, propext]
+  Alternating.sparse_mem [Quot.sound, propext]
+  Alternating.sparse_complete [Classical.choice, Quot.sound, propext]
+CompactTree.lean  SHA-256 0162fa132f18ece71721a88b1032da11013b15475950e7b25169980a990ae104
+  Alternating.labels_continuous [Classical.choice, Quot.sound, propext]
+Density.lean  SHA-256 6ed7e8a388d41e55d6714914453fc763bc1f73850d01ad196e78f02a0ffd892d
+  Alternating.order_exact [Classical.choice, Quot.sound, propext]
+  Alternating.density_nonneg [Classical.choice, Quot.sound, propext]
+  Alternating.density_le [Classical.choice, Quot.sound, propext]
+  Alternating.color_limit [Classical.choice, Quot.sound, propext]
+  Alternating.density_bound [Classical.choice, Quot.sound, propext]
+  Alternating.zero_dim [Classical.choice, Quot.sound, propext]
+  Alternating.counterexample [Classical.choice, Quot.sound, propext]
+Digits.lean  SHA-256 c130e9c8c84a02cc4201d840c4b37a971a5aba500e294952b3fc2f21aa589fd8
+  Alternating.take_extend [Quot.sound, propext]
+  Alternating.previous [Quot.sound]
+  Alternating.Causal.iff_take [Quot.sound, propext]
+  Alternating.prefix_iff [Quot.sound, propext]
+  Alternating.encode_causal [Quot.sound, propext]
+  Alternating.onto [Quot.sound, propext]
+  Alternating.encode_injective [Quot.sound, propext]
+  Alternating.ofLabels_apply [Quot.sound, propext]
+  Alternating.action [Quot.sound, propext]
+  Alternating.digit_encode [Quot.sound, propext]
+FiberMass.lean  SHA-256 54368e3dd1f1bda910ef2b6dc0876d2eaebc278ae53acd073f1921c5bb0aba1d
+  Alternating.fiber_measure [Classical.choice, Quot.sound, propext]
+  Alternating.whole_mass [Classical.choice, Quot.sound, propext]
+Gap.lean  SHA-256 276e465eeb0f5d53922b9a10dee223dd56c5b6550cacfc062262b7d532dd54ae
+  Alternating.earlier [Classical.choice, Quot.sound, propext]
+  Alternating.gap_bound [Classical.choice, Quot.sound, propext]
+HausdorffProof.lean  SHA-256 f3f3aa4a41781a543ec79f508e349ed538c49cd7b0d99867e1b5c6d6f0a3881b
+  Alternating.normalized_metric [Classical.choice, Quot.sound, propext]
+  Alternating.subgroup_dimension [Classical.choice, Quot.sound, propext]
+  Alternating.metric_counterexample [Classical.choice, Quot.sound, propext]
+LevelMass.lean  SHA-256 5ea76f478dd557d055100b5cacf8a54ebdf22347b9ef93a9c0f4af6ba822ac62
+  Alternating.view_onto [Quot.sound, propext]
+  Alternating.level_fiber_open [Classical.choice, Quot.sound, propext]
+  Alternating.exact_mass [Classical.choice, Quot.sound, propext]
+MultiGrid.lean  SHA-256 64682d64820696efb916debfc8c9019f76b0ea2b376ba0cad2d2c3f6361c858c
+  Batch.recode [Classical.choice, Quot.sound, propext]
+  Batch.one_grid [Classical.choice, Quot.sound, propext]
+  Batch.table_bound [Classical.choice, Quot.sound, propext]
+  Batch.anti_concentration [Classical.choice, Quot.sound, propext]
+Orders.lean  SHA-256 d1bf0cc4c13bdd1bba5ef43ddf0e11ba894a9a6135467d806a36f80a92916dcb
+  Alternating.table_size [Classical.choice, Quot.sound, propext]
+  Alternating.table_fill [Quot.sound, propext]
+  Alternating.full_read [Quot.sound, propext]
+  Alternating.sparse_read [Quot.sound, propext]
+  Alternating.full_order [Classical.choice, Quot.sound, propext]
+  Alternating.color_order [Classical.choice, Quot.sound, propext]
+Packing.lean  SHA-256 e75a55ded83a20215c1d981af530ecb10af6a63121f4f1b9090de5a58e444270
+  Alternating.inside_closure [Classical.choice, Quot.sound, propext]
+  Alternating.hom_count [Classical.choice, Quot.sound, propext]
+  Alternating.pack [Classical.choice, Quot.sound, propext]
+  Alternating.test_orbit [Classical.choice, Quot.sound, propext]
+Pivots.lean  SHA-256 5185d05963d6a912accfa6bcbbdf58a3392f4bcd84de28f51e71a066a1c0448e
+  Batch.pivot_bound [Classical.choice, Quot.sound, propext]
+  Batch.many_small [Classical.choice, Quot.sound, propext]
+Restriction.lean  SHA-256 e2e9ed7a61d5d5b60343e7f07df0b53ece07baf73842549c4184ddef12a82b69
+  Alternating.read_take [Quot.sound, propext]
+  Alternating.level_apply [Quot.sound, propext]
+  Alternating.level_take [Quot.sound, propext]
+  Alternating.level_eq [Quot.sound, propext]
+  Alternating.level_digits [Quot.sound, propext]
+  Alternating.digits_unique [Quot.sound, propext]
+  Alternating.word_count [Classical.choice, Quot.sound, propext]
+Schedule.lean  SHA-256 87da760f8a55124838270f8825dda4f9c5cfe981fcafe6d027397a89ab5db575
+  Alternating.finish_next [propext]
+  Alternating.starts_later [propext]
+  Alternating.finish_inc [Quot.sound, propext]
+  Alternating.schedule_window [Classical.choice, Quot.sound, propext]
+  Alternating.capacity_le [propext]
+  Alternating.cost_step [Classical.choice, Quot.sound, propext]
+  Alternating.cost_le [Classical.choice, Quot.sound, propext]
+  Alternating.cost_shift [Classical.choice, Quot.sound, propext]
+  Alternating.uniform_window [Classical.choice, Quot.sound, propext]
+Shifts.lean  SHA-256 a3fa4198fb67fdeaf7c4cce652eea9ae5521bef7f63cffeb161b9a6bfe0d3093
+  Batch.shifted_injective [Classical.choice, Quot.sound, propext]
+  Batch.good_fiber [Classical.choice, Quot.sound, propext]
+  Batch.first_batch [Classical.choice, Quot.sound, propext]
+Topology.lean  SHA-256 38b1158f9d007e0af08670623084ef4ea51f06beafb69cfcef3a79c90ccd9795
+  Alternating.level_continuous [Classical.choice, Quot.sound, propext]
+  Alternating.all_levels [Classical.choice, Quot.sound, propext]
+  Alternating.levelClosed_isClosed [Classical.choice, Quot.sound, propext]
+  Alternating.map_top_closure [Classical.choice, Quot.sound, propext]
+  Alternating.actual_generators [Classical.choice, Quot.sound, propext]
+  Alternating.negative [Classical.choice, Quot.sound, propext]
+TreeCover.lean  SHA-256 b756822e9cbcdd018473b778234ad012184ca3eef4411017369f7f5ccd565038
+  Alternating.fiber_small [Classical.choice, Quot.sound, propext]
+  Alternating.upper_dim [Classical.choice, Quot.sound, propext]
+TreeLower.lean  SHA-256 9ba1c31a42e07fda31496bc14a5d61491f424d47da82a6228c7e4cf59be64e3d
+  Alternating.mass_at_level [Classical.choice, Quot.sound, propext]
+  Alternating.mass_bound [Classical.choice, Quot.sound, propext]
+  Alternating.lower_dim [Classical.choice, Quot.sound, propext]
+TreeMetric.lean  SHA-256 063df055b6745978e61e4bff33352f6ca49507746b68296d161c875535ad3eae
+  Alternating.restrict_equal [Quot.sound, propext]
+  Alternating.level_separates [Classical.choice, Quot.sound, propext]
+  Alternating.gap_ne [Classical.choice, Quot.sound, propext]
+  Alternating.gap_min [Classical.choice, Quot.sound, propext]
+  Alternating.inv_lt_one [Classical.choice, Quot.sound, propext]
+  Alternating.radius_pos [Classical.choice, Quot.sound, propext]
+  Alternating.radius_tendsto [Classical.choice, Quot.sound, propext]
+  Alternating.radius_anti [Classical.choice, Quot.sound, propext]
+  Alternating.identity_dist [Classical.choice, Quot.sound, propext]
+  Alternating.dist_radius [Classical.choice, Quot.sound, propext]
+  Alternating.separation [Classical.choice, Quot.sound, propext]
+  Alternating.dist_positive [Classical.choice, Quot.sound, propext]
+  Alternating.compare_dist [Classical.choice, Quot.sound, propext]
+  Alternating.symmetric_dist [Classical.choice, Quot.sound, propext]
+  Alternating.sum_dist [Classical.choice, Quot.sound, propext]
+  Alternating.level_nhds [Classical.choice, Quot.sound, propext]
+TreeScale.lean  SHA-256 cca062094979245996ffbc9a23922d94392ead03fc174a05cb87c2c4739b0ba3
+  Alternating.rad_positive [Classical.choice, Quot.sound, propext]
+  Alternating.rad_tends [Classical.choice, Quot.sound, propext]
+  Alternating.rad_power [Classical.choice, Quot.sound, propext]
+  Alternating.finiteView_iff [Classical.choice, Quot.sound, propext]
+  Alternating.strict_view [Classical.choice, Quot.sound, propext]
+  Alternating.log_card_view [Classical.choice, Quot.sound, propext]
+  Alternating.lower_ball [Classical.choice, Quot.sound, propext]
+  Alternating.upper_ball [Classical.choice, Quot.sound, propext]
+Window.lean  SHA-256 1acd9176b19a88447de2a7341236ca0f4ab6d9505ea5fdcc404be88d8a93f391
+  Alternating.extract_inj [Quot.sound, propext]
+  Alternating.frozen [Classical.choice, Quot.sound, propext]
+  Alternating.small_orbits [Classical.choice, Quot.sound, propext]
+  Alternating.off_color [Classical.choice, Quot.sound, propext]
+
+22 local modules passed.
+Exit status 0.

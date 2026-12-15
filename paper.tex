@@ -1,0 +1,545 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fontspec,unicode-math}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\idx}[2]{\log_p [#1:#2]}
+\newcommand{\size}[1]{\log_p |#1|}
+\newcommand{\Gen}[1]{\overline{\langle #1\rangle}}
+\newcommand{\lo}{\underline{\delta}}
+\newcommand{\hi}{\overline{\delta}}
+\newcommand{\ProbFail}{\mathsf{P}_{\rm fail}}
+\hypersetup{pdftitle={Finite generation and Hausdorff dimension in closed groups of tree automorphisms},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Finite generation and Hausdorff dimension\\in closed groups of tree automorphisms\par}
+\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
+{\small 16 December 2026 \quad Version 1.0}\par
+\end{center}
+
+\noindent\textbf{Abstract.}
+For every prime $p$ we construct a closed subgroup of the infinite iterated wreath power of $C_p$ of strong Hausdorff dimension $1/p$ in which the closure of every finitely generated subgroup has Hausdorff dimension zero. This disproves Conjecture~7.6 of Abért and Virág and answers their Question~7.7 in the negative. An alternating choice of the subtrees in which local permutations may vary keeps the number of parameters per level constant as a fraction of the total. Long intervals of inactivity force all short generating tuples to repeat their finite actions. We compute the joint spectrum of lower and upper dimensions for a family of these examples. We also determine how much of the level quotient can be recovered by $p^{\rho n}$ generators at depth $n$. The optimal and the almost sure answers agree to first order, including at each critical exponent. The losses are given by the indices of the lower central series of finite wreath powers.
+
+\section{Three questions about the same tree}\label{intro}
+
+Let $p$ be prime. Write $W$ for the group of automorphisms of the rooted $p$-ary tree which act at every vertex by translations of $\Fp$. This is the group $\Gamma(p)$ of Abért and Virág~\cite{av}. The finite image $W_n$ on words of length $n$ has
+\[
+ L_n=\size{W_n}=1+p+\cdots+p^{n-1}=\frac{p^n-1}{p-1}.
+\]
+We use $W_0=1$ and $L_0=0$. For $H\le W$ write $H_n$ for its image at depth $n$. For $n\ge1$ put
+\[
+ \delta_n(H)=\frac{\size{H_n}}{L_n},\qquad
+ \lo(H)=\liminf_n\delta_n(H),\qquad
+ \hi(H)=\limsup_n\delta_n(H).
+\]
+In the standard metric, the distance between distinct elements agreeing through level $n$ and disagreeing at level $n+1$ is $|W_n|^{-1}$. The subgroup formula of Barnea and Shalev~\cite{bs} gives $\dim_{\rm H}\overline H=\lo(H)$. The upper box dimension is $\hi(H)$. We call the dimension \emph{strong} if the two limits agree. Throughout, generation in a profinite group includes taking the closure.
+
+Abért and Virág proved that three independent Haar elements of $W$ generate a group of dimension one. They asked whether every closed $G\le W$ contains a finitely generated subgroup of the same dimension, and whether a Haar pair in $G$ almost surely generates one. The following theorem settles both problems \cite[Conjecture~7.6 and Question~7.7]{av}.
+
+\begin{theorem}\label{negative}
+For every prime $p$ there is a closed $G\le W$ such that
+\[
+ \delta_n(G)=\frac{L_{n-1}}{L_n}\longrightarrow\frac1p
+ \quad\text{and}\quad
+ \lo(H)=0\quad\text{for every finitely generated }H\le G .
+\]
+In particular, every pair in $G$ fails to attain its dimension.
+\end{theorem}
+
+For the binary tree, imagine putting a switch at each depth below the root. The switch allows independent swaps everywhere in the left half or everywhere in the right half. At every depth precisely half the swaps are available. Suppose that the left half has just spent a million levels inactive. The next left-hand level admits a vast number of independent swaps. A fixed list of automorphisms sees these swaps through the permutations it could already perform a million levels earlier. That action has bounded degree as the length of the gap grows. At the same time the right-hand part stops growing. Extending the new left-hand interval by a fixed number of levels still leaves bounded degree on each orbit. In Section~\ref{elementary} we choose the gap after deciding how many new levels to control.
+
+The distinction between the ambient group and its closed subgroups is essential here. Conjecture~7.3 in~\cite{av} concerns $W$ itself. A separate preprint~\cite{pair} treats that problem. Our negative result uses neither a random generation theorem nor any result from that preprint. The positive results for regular branch groups and full iterated wreath products in~\cite{fgu} use substantial structure. The group in Theorem~\ref{negative} fixes the first level pointwise. The finite order formula and the entire dimension assertion of this theorem are formalized in Lean~4.
+
+\subsection*{Which dimensions survive finite generation?}
+For a closed $G\le W$, let $\mathcal S(G)$ be the set of pairs $(\lo(H),\hi(H))$ for closed $H\le G$, and $\mathcal S_{\rm fg}(G)$ the subset obtained by imposing finite generation on $H$. We always measure dimensions in $W$.
+
+\begin{theorem}\label{spectrum}
+Let $a,b\ge0$, $2a+b\le1$, and $\alpha=a+b$. There exists a closed $G\le W$ of strong dimension $\alpha$ with
+\begin{align*}
+ \mathcal S(G)&=\{(x,y):0\le x\le y\le\alpha\},\\
+ \mathcal S_{\rm fg}(G)&=\{(x,y):0\le x\le b,\quad x\le y\le\alpha\}.
+\end{align*}
+Three generators suffice for every point in the second set. If $\alpha>0$, they may freely generate a free pro-$p$ group of rank three. A Haar triple in $G$ itself almost surely has pair $(b,\alpha)$.
+\end{theorem}
+
+In particular, every prescribed strong dimension $0<\alpha\le1/2$ is compatible with the vanishing of the entire finitely generated Hausdorff spectrum. In the same example, finitely generated subgroups can attain every upper dimension up to $\alpha$.
+
+\subsection*{How many generators recover the missing size?}
+For a finite group $E$, let $d(E)$ denote its least number of generators. Put
+\[
+ M_n(G,k)=\frac1{L_n}\max_{\substack{H\le G_n\\ d(H)\le k}}\size H ,
+ \qquad
+ X_n(G,k)=\frac1{L_n}\size{\langle g_{1,n},\ldots,g_{k,n}\rangle},
+\]
+where $g_{i,n}$ is the image at level $n$ of the $i$th term of an independent Haar sequence in $G$. The empty list generates the identity. Write $\gamma_1(F)=F$, $\gamma_{j+1}(F)=[\gamma_j(F),F]$. Set
+\begin{equation}\label{loss}
+ D_j(\ell)=(p-1)p^{-\ell}\idx{W_\ell}{\gamma_j(W_\ell)}
+       =(p-1)p^{-\ell}\sum_{r=0}^{\ell-1}\min\{p^r,j-1\}.
+\end{equation}
+
+\begin{theorem}\label{powers}
+The group in Theorem~\ref{spectrum} can be chosen with cuts
+$0=m_0<m_1<\cdots$, $m_{i+1}-m_i\to\infty$, as follows. Write $n=m_i+\ell$ with $1\le \ell\le m_{i+1}-m_i$. For $c,\rho>0$ put
+\[
+ k_n=\lfloor c p^{\rho n}\rfloor,\qquad j=\lceil1/\rho\rceil,\qquad
+ s=\lceil\log_p j\rceil.
+\]
+Then
+\begin{equation}\label{profile}
+ M_n(G,k_n)=\alpha-aD_j(\ell)+o(1),\qquad
+ X_n(G,k_n)=\alpha-aD_j(\ell)+o(1)\quad\text{almost surely}.
+\end{equation}
+Both sequences have cluster set
+\[
+ \{\alpha\}\cup\{\alpha-aD_j(\ell):\ell\ge1\}
+\]
+and lower limit $b+a p^{-s}$. One Haar sequence works simultaneously for all $c,\rho>0$. For every sequence $k_n\ge3$ with $\log_p k_n=o(n)$ the lower and upper limits are $b$ and $\alpha$, respectively, for both quantities, almost surely in the random case.
+\end{theorem}
+
+For instance, let $p=2$, $a=1/2$ and $b=0$. For $j=2$ the index logarithm is $\ell$, so the large-depth approximation at position $\ell$ is $(1-\ell/2^\ell)/2$. For $j=3$ the logarithm becomes $2\ell-1$. The effect of the extra commutators can be seen in the first four levels after each cut.
+\[
+\begin{array}{ccccccc}
+\toprule
+ \rho& j & \ell=1&\ell=2&\ell=3&\ell=4&\liminf_n M_n\\
+\midrule
+ 1/2 &2&1/4&1/4&5/16&3/8&1/4\\
+ 1/3 &3&1/4&1/8&3/16&9/32&1/8\\
+ 1/4 &4&1/4&1/8&1/8&7/32&1/8\\
+ 1/5 &5&1/4&1/8&1/16&5/32&1/16\\
+\bottomrule
+\end{array}
+\]
+The columns for $\ell=1,\ldots,4$ give the limits along $n=m_i+\ell$. The two middle rows have the same lower limit but differ already at the third level after a cut. At $\rho=1/2$, the choices $c=10^{-3}$ and $c=10^3$ give the same lower limit. To resolve this boundary we use the action of the older levels. It lets us test one linear functional per orbit in place of one per vertex.
+
+The universal version has a different threshold. Here the generators may be chosen afresh at every depth.
+
+\begin{theorem}\label{universal}
+For a sequence of nonnegative integers $k_n$ the following conditions are equivalent.
+\begin{enumerate}
+\item $\liminf_n k_n/p^n>0$.
+\item For every closed $G\le W$, the first $k_n$ Haar elements generate $G_n$ almost surely for all sufficiently large $n$.
+\item For every closed $G\le W$, $\delta_n(G)-M_n(G,k_n)\to0$.
+\end{enumerate}
+If the first condition fails, a group of strong dimension $1/2$ may be used to refute the third condition. Along a subsequence the loss is at least $(1-1/p)/2-o(1)$.
+\end{theorem}
+
+The quantifier over $G$ in the second condition precedes the probability statement. We obtain this implication from the asymptotic abelianization theorem of Abért and Virág. The converse will use one level after a long gap.
+
+\section{A group with no positive-dimensional finite tuple}\label{elementary}
+
+A vertex is a finite word in $\Fp$. Assigning a translation to each vertex specifies an element of $W$. More explicitly, digit $r$ of the output is digit $r$ of the input plus a label at its length-$r$ prefix, with digits numbered from zero. One can recover the input successively. Uniform and independent labels give Haar measure, by counting in the finite quotients.
+
+Require every element to fix the first digit. At digit $r+1$, permit arbitrary labels only on inputs whose first digit is $c(r)$, where $c(r)$ is either $0$ or $1$. All other labels vanish. These rules define a closed subgroup $G(c)$ since the first digit is preserved, and a failure of any one rule is visible on a finite level. For each $r$ there are $p^r$ available labels, whence
+\[
+ \size{G(c)_n}=\sum_{r=0}^{n-2}p^r=L_{n-1}.
+\]
+
+\begin{lemma}\label{repetition}
+Suppose $0\le d\le m$, $\ell\ge1$, and that $c$ is $1$ on $[d,m)$ and $0$ on $[m,m+\ell)$. If $H\le G(c)_{m+\ell+1}$ is generated by at most $k$ elements, then
+\begin{equation}\label{packing}
+ |H|\le |W_{m+1}|\, Q^{Q^k},\qquad Q=(p^{d+1+\ell})! .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On words beginning with zero, the $m-d$ digits in positions $d+1$ through $m$ stay fixed throughout each $H$-orbit. Thus every such orbit has size at most $p^{d+1+\ell}$. Embed its permutation group in a common symmetric group of order $Q$ by fixing unused points. We obtain a homomorphism from $H$ for each orbit. At most $Q^k$ distinct homomorphisms are possible since the images of a generating list determine a homomorphism.
+
+On the remaining words the final $\ell$ digits stay fixed. The action there is determined by the image on level $m+1$. This projection, together with one copy of each of the homomorphisms just considered, separates the elements of $H$. Taking orders proves~\eqref{packing}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{negative}]
+Start with $d=0$. At step $\ell=1,2,\ldots$ compute $Q$ in~\eqref{packing} and set
+\[
+ m=d+Q^{Q^\ell}.
+\]
+Use color $1$ on $[d,m)$ and color $0$ on $[m,m+\ell)$, then replace $d$ by $m+\ell$ for the next step. Since $m\le p^{L_{m+1}}$, for every tuple of length at most $\ell$ the group $H$ it generates satisfies
+\[
+ \delta_{m+\ell+1}(H)\le\frac{2L_{m+1}}{L_{m+\ell+1}}\le 2p^{-\ell}.
+\]
+Every fixed finite tuple is covered at all sufficiently late steps. This proves the assertion, uniformly over the choices of its entries.
+\end{proof}
+
+The factorial in~\eqref{packing} has served its purpose. Estimating just the number of distinct homomorphisms conceals the effect of commutators. To study lists growing with the depth, we will keep track of their weights.
+
+\section{Alternating intervals of levels}\label{construction}
+
+We first describe the group used in Theorems~\ref{spectrum} and~\ref{powers}. A cylinder $[v]$ consists of infinite words beginning with $v$. Its mass is $p^{-|v|}$. Choose three disjoint families $A,B,C$ of cylinders, pairwise disjoint also within each family, of respective total masses $a,a,b$. For example, take $p$-adic subdivisions of three disjoint half-open intervals in $[0,1)$ of these lengths, retaining maximal cells inside them. The omitted endpoints have mass zero. This procedure also subdivides a given family into two subfamilies of any prescribed masses adding to its mass, with further subdivision of individual cylinders if necessary.
+
+Let $0=m_0<m_1<\cdots$. At depths $r$ in $[m_i,m_{i+1})$, allow every label at a vertex extending a root from $C$, and every label extending a root from $A$ for $i$ even or from $B$ for $i$ odd. The empty extension is allowed. All other labels are zero. We call $A$ active in the even intervals and $B$ active in the odd intervals. The depths are measured from the root of the whole tree. Each selected root is fixed, so these labels define a closed subgroup $G=G(A,B,C;m_\bullet)$. The Haar labels at allowed vertices are independent and uniform.
+
+At depth $r$ the number of allowed labels divided by $p^r$ tends to $\alpha$ as $r\to\infty$, since only cylinders rooted deeper than $r$ have been omitted. Summation gives $\delta_n(G)\to\alpha$. We will use the following slightly stronger observation. Retain only finitely many cylinders and project onto their subtrees. If the omitted mass is $\epsilon$, then for any subgroup the loss in normalized logarithmic order at any level $n$ is at most
+\begin{equation}\label{tail}
+ \sum_{v\ \mathrm{omitted},\, |v|\le n}\frac{L_{n-|v|}}{L_n}
+ \le \sum_{v\ \mathrm{omitted}}p^{-|v|}=\epsilon.
+\end{equation}
+Indeed, the kernel embeds in the product of the omitted finite groups. When we refer to such projections, the normalization always remains $L_n$.
+
+\subsection*{The cuts}
+Impose the growth condition
+\begin{equation}\label{grow}
+ p^{m_i}/m_{i+1}\longrightarrow0 .
+\end{equation}
+A second condition guarantees that a triple can generate a large image at the end of a long interval.
+
+\begin{lemma}\label{triple}
+For fixed $m$ and $\epsilon>0$, take three prescribed permutations in $W_m$. Lift them independently and uniformly to $W_{m+t}$. Let $J$ be the group generated by the lifts and $P_t=W_t^{p^m}$ the kernel below level $m$. Then
+\[
+ \Prob\left\{\idx{P_t}{J\cap P_t}>\epsilon L_{m+t}\right\}\longrightarrow0
+ \qquad(t\to\infty)
+\]
+uniformly over all choices of the three permutations.
+The same bound on failure probability applies after projecting $J\cap P_t$ to any selection of the coordinates, with index taken in the corresponding product.
+\end{lemma}
+
+\begin{proof}
+By \cite[Theorem~7.2]{av}, three Haar elements generate a group of lower dimension one almost surely. Its densities therefore tend to one. Prescribing the three actions at depth $m$ conditions on an event of positive probability. Uniformity follows from finiteness. Finally,
+\[
+ [P_t:J\cap P_t]\le [W_{m+t}:J],
+\]
+and projection decreases index.
+\end{proof}
+
+Choose $m_{i+1}$ sufficiently large, given $m_i$, that~\eqref{grow} holds, for example by requiring $m_{i+1}\ge(i+1)p^{m_i}$, and the failure probability in Lemma~\ref{triple} for $m=m_i$, $t=m_{i+1}-m_i$ and $\epsilon=2^{-i}$ is at most $2^{-i}$. We may require this for every larger endpoint as well.
+
+Here is how the condition will be used. Take any rule of the above kind, with independent labels available on every level of the interval in a union of cylinders of mass $w$. At level $m_i$, take the coordinates lying under the roots already present. The three prescribed tops preserve that set of coordinates. Supply independent auxiliary labels on all omitted coordinates to apply Lemma~\ref{triple}. Each word in the three lifts fixing level $m_i$ has the same sections in the selected coordinates as the corresponding word in the original triple. This follows by multiplying sections along the orbit of a coordinate, which stays in the selected set. Consequently the original subgroup has log order at least
+\begin{equation}\label{fill}
+ u_i L_{m_{i+1}-m_i}-2^{-i} L_{m_{i+1}}
+\end{equation}
+outside an event of probability at most $2^{-i}$, where $u_i$ is the number of selected coordinates. If the same family is used along infinitely many intervals, $u_i/p^{m_i}\to w$ along them. The normalized lower bound tends to $w$. The first Borel--Cantelli lemma makes this conclusion almost sure along those endpoints.
+
+\subsection*{The finite decomposition}
+Retain finitely many cylinders of the original construction. Once $m_{i-2}$ exceeds all their root depths, put
+\[
+ m=m_i,\quad d=m_{i-1},\quad h=d-m_{i-2},\quad
+ n=m+\ell,\quad 1\le \ell\le m_{i+1}-m .
+\]
+Write $a_*$ for the retained mass of the active family. The image of $G_n$ on the retained cylinders has the form
+\begin{equation}\label{split}
+ E=(F^N\rtimes P)\times T,\qquad F=W_\ell,\qquad N=a_*p^m .
+\end{equation}
+Here $P$ is the previous action on the active family through level $m$, permuting the $N$ slots, and $T$ is the product of the actions on the inactive family and on the retained part of $C$. All sections in the $N$ slots are free to vary independently. The action at the older levels can be lifted by setting subsequent labels to zero.
+
+Three estimates will be used repeatedly. With $R$ the number of $P$-orbits on the $N$ slots, we have
+\begin{equation}\label{top}
+ \size P\le L_d,\qquad R\le N p^{-h},\qquad
+ d(P\times T)=O(n p^d).
+\end{equation}
+The first follows since the active family was inactive throughout $[d,m)$. During $[m_{i-2},d)$ all $h$ digits could be moved independently in each of its cylinders. The subgroup varying just these digits gives orbits of size $p^h$, proving the second estimate. For the third, the top actions outside $C$ through depth $d$ cost at most $L_d$ generators. The previously active family then has at most $p^d$ copies of $W_{m-d}$ and no new labels after level $m$. The finitely many $C$-cylinders each cost at most $n$ generators. Here $W_u$ is generated by $u$ unit translations, one at the zero vertex of each depth less than $u$, since the earlier translations and their conjugates act transitively at the next depth. All bounds hold also for an empty family with its trivial action.
+
+\section{An upper bound from the lower central series}\label{lowercentral}
+
+The next argument explains the exponent $1/j$ in Theorem~\ref{powers}. Given a group generated by a list of length $k$, its $r$-fold commutators require at most $k^r$ entries in the $r$th lower central quotient. We record the details needed when a permutation group also acts on the coordinates.
+
+\begin{lemma}\label{nilcost}
+Let $E=(F^N\rtimes P)\times T$ be as in~\eqref{split}, with $F$ any finite $p$-group of exponent dividing $p^\ell$, and put $K=\gamma_j(F)^N$. If $H\le E$ has at most $k$ generators, then
+\begin{equation}\label{cost}
+ \size H\le\size{P\times T}+\size K+\ell\sum_{r=1}^{j-1}(k|P|)^r .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take all $P$-translates of the base parts of a generating list. The subgroup $B\le F^N$ that they generate is $P$-invariant and $H\le(B\rtimes P)\times T$. The image $D$ of $B$ in $F^N/K$ has class at most $j-1$. In $\gamma_r(D)/\gamma_{r+1}(D)$ the simple left-normed commutators of weight $r$ in the generating list suffice. Indeed $[xy,z]=[x,z]^y[y,z]$ for $[x,z]=x^{-1}z^{-1}xz$, $u^y=y^{-1}uy$, and the analogous identity in the second variable removes products inductively modulo the next term. Conjugating a weight $r$ term has no effect there. The abelian quotient therefore has order at most $p^{\ell(k|P|)^r}$. Multiply the bounds and use $|B\cap K|\le|K|$.
+\end{proof}
+
+For completeness we give the calculation of the lower central indices. The action on the last elementary abelian layer is the classical uniserial action in the structure theory of Sylow subgroups of symmetric groups, cf.~\cite{weir}.
+
+\begin{lemma}\label{series}
+The exponent of $W_\ell$ is $p^\ell$, and for $j\ge1$
+\[
+ \idx{W_\ell}{\gamma_j(W_\ell)}=\sum_{r=0}^{\ell-1}\min\{p^r,j-1\}.
+\]
+In particular $W_\ell$ has class $p^{\ell-1}$ for $\ell\ge1$.
+\end{lemma}
+
+\begin{proof}
+The upper bound for the exponent follows by induction at the root. Addition of one to a base-$p$ integer with the least significant digit first acts on each digit by a translation depending on the previous digits, and has order $p^\ell$.
+
+Write $W_{r+1}=V\rtimes U$, with $U=W_r$ and $V$ the permutation module on its $p^r$ leaves over $\Fp$. Use right actions, and let $I$ be the augmentation ideal in $\Fp[U]$, spanned by $u-1$ for $u\in U$. Then
+\begin{equation}\label{augmentation}
+ \gamma_j(W_{r+1})=V I^{j-1}\rtimes\gamma_j(U).
+\end{equation}
+In fact $u-1\in I^j$ for $u\in\gamma_j(U)$. To see the induction step, if $x-1\in I^j$, the difference $xy-yx$ lies in $I^{j+1}$ by expanding $(x-1)(y-1)-(y-1)(x-1)$. Multiplication by $x^{-1}y^{-1}$ gives the claim for $[x,y]$, and the condition is closed under products and inverses. Now $[VI^{j-1},U]=VI^j$ and $[V,\gamma_j(U)]\subseteq VI^j$. Together with the commutators inside $U$ these identities give~\eqref{augmentation} by induction. For the upper inclusion the next right-hand side is normal, by the same identities.
+
+Set $q=p^r$. In characteristic $p$ the action of a finite $p$-group admits an invariant flag with trivial one-dimensional factors. On any nonzero quotient, counting orbits of vectors gives a nonzero fixed vector. Iterating proves the assertion. Thus $\dim VI^u\le\max(q-u,0)$. A $q$-cycle $z$ in $U$ acts on $V$ as the regular cyclic permutation, so $z-1$ is a single nilpotent block of length $q$, as is also seen from $X^q-1=(X-1)^q$. Its $u$th power attains this dimension. Taking indices in~\eqref{augmentation} and summing over $r$ proves the formula.
+\end{proof}
+
+\begin{corollary}\label{small}
+If $\log_p(k_n+1)=o(n)$, then for each fixed $\ell\ge1$,
+\begin{equation}\label{smallineq}
+ \limsup_{i\to\infty} M_{m_i+\ell}(G,k_{m_i+\ell})\le b+a p^{-\ell}.
+\end{equation}
+In particular $\liminf_n M_n(G,k_n)\le b$.
+\end{corollary}
+
+\begin{proof}
+For the finite projection in~\eqref{split}, take $j=p^{\ell-1}+1$ in Lemma~\ref{nilcost}. Then $K=1$. Since $\log_p|P|\le L_d=o(n)$ by~\eqref{grow}, the final term in~\eqref{cost} is $p^{o(n)}$ or smaller. The omitted base $F^N$ has normalized log order
+\[
+ \frac{a_*p^{m_i} L_\ell}{L_{m_i+\ell}}=a_*(1-p^{-\ell})+o(1).
+\]
+The difference between the log orders of the full group and of a subgroup is at least the corresponding difference on any projection. Letting the retained masses increase to their full values proves~\eqref{smallineq}. Then let $\ell\to\infty$.
+\end{proof}
+
+\section{The joint dimension spectrum}\label{joint}
+
+\begin{proof}[Proof of Theorem~\ref{spectrum}]
+The only upper restriction still to check is $\lo(H)\le b$ for a finitely generated subgroup. This follows from Corollary~\ref{small} with $k_n$ constant.
+
+First take $0\le x\le b$ and $x\le y\le\alpha$. Subdivide the cylinders as necessary. Select mass $x$ in $C$ and allow all its labels permanently. Select a further mass $y-x$ in the unused part of $C$ and in $B$ together. There is room since $(b-x)+a=\alpha-x$. Allow labels on this further part only in the odd intervals. Set all other labels to zero. Call the resulting closed subgroup $D$. Subdivision is legitimate because the translations between the old and the new roots can be fixed to zero.
+
+At every depth, the permanent part gives a subgroup of strong dimension $x$ and the full allowed support bounds the upper dimension by $y$. At the end of each even interval, labels on the extra part contribute at most $L_{m_i}/L_{m_{i+1}}$ to the normalized log order, which tends to zero. At the ends of the odd intervals, the last block contributes $y-o(1)$. Thus the pair for $D$ is $(x,y)$.
+
+An independent Haar triple in $D$ preserves both values almost surely. Its projection to the permanent part has strong dimension $x$ by \cite[Proposition~7.5]{av}, applied to a product on disjoint subtrees. Equivalently, take finitely many of these subtrees, prescribe the first levels through their deepest root and use the almost sure conditional assertion in the proof of Lemma~\ref{triple} on all subsequent levels. Then exhaust the permanent family. The lower bound for the upper dimension follows from~\eqref{fill} in the odd intervals. Since the triple lies in $D$, the opposite bounds follow from the pair for $D$. Applying the same permanent and odd-interval arguments to $G$ gives the pair $(b,\alpha)$ for a Haar triple in $G$, using Corollary~\ref{small} for the lower limit.
+
+To obtain the remaining pairs for unrestricted closed subgroups, take $b<x\le y\le\alpha$. Keep $C$, and keep a mass $x-b$ in each of $A,B$ with its original schedule. In $B$ keep a further mass $y-x$. The available mass at large depths tends to $x$ along even intervals and to $y$ along odd ones. The ratios $\delta_n$ are weighted averages of those masses. Since the contribution from all preceding intervals tends to zero at each endpoint, both extremes are attained as limits.
+
+We finish with freeness. For $y>0$ refine a positive part of the selected family into infinitely many disjoint cylinders of the same schedule, with no loss of mass. Each cylinder has infinitely many allowed levels. Project its action to the first $u$ allowed digits, requiring all intervening fixed digits to be zero. This is a homomorphism onto $W_u$ with uniform image on Haar inputs. Indeed the indicated finite tree is invariant, and its vertex labels are distinct independent coordinates. Independent cylinders thus give infinitely many independent uniform triples in each $W_u$. Every ordered triple in every $W_u$ occurs almost surely. Each finite $p$-group embeds into some $W_u$ by its regular action and Sylow conjugacy. It follows that every finite $p$-group with a prescribed generating triple is a marked quotient. The induced map from the free pro-$p$ group on three generators is injective since the kernels of all its finite marked quotients intersect trivially.
+
+For $y=0$ and $\alpha>0$, take infinitely many disjoint cylinders inside a positive family. Use only a finite initial segment of the allowed digits in each, with lengths tending to infinity. The product has strong dimension zero by~\eqref{tail} since every finite subproduct is finite. The same marked quotient argument applies.
+\end{proof}
+
+\begin{remark}\label{twos}
+The proof for triples uses only the published theorem of Abért and Virág on three generators. If one also uses the two-generator theorem of~\cite{pair}, the entire proof works with two generators, including the free realizations. Choose the cuts to satisfy Lemma~\ref{triple} for both lengths of list. A single generator has upper dimension zero, by the exponent bound in Lemma~\ref{series}.
+\end{remark}
+
+\section{Random evaluations of a multilinear form}\label{grid}
+
+Suppose that we have $j$ batches of $2s$ independent uniform inputs and evaluate a multilinear form on every choice of one input from each batch. There are $(2s)^j$ entries but only $2sj$ inputs. A bound which treats the entries as independent would already fail for the product of $j$ scalar variables. A related small subspace estimate for random rank-one tensors over $\mathbb F_2$ appears in \cite[Lemma~25]{bhhkk}. We need a version allowing arbitrary nonzero forms, any finite field and an affine translate.
+
+\begin{lemma}\label{anticon}
+Let $f:X^j\to\mathbb F_q$ be a nonzero multilinear form on a finite-dimensional space over a finite field. Take independent uniform $x_{r,i}\in X$ for $1\le r\le j$, $1\le i\le 2s$, where $j,s\ge1$. Put
+\[
+ Z_{i_1,\ldots,i_j}=f(x_{1,i_1},\ldots,x_{j,i_j}).
+\]
+For every affine subspace $A$ of dimension at most $s^j$ in the space of these arrays,
+\[
+ \Prob\{Z\in A\}\le B_j(s)q^{-s},\qquad
+ B_j(s)=1+2s+\cdots+(2s)^{j-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+For $j=1$, $Z$ is uniform in the whole space of dimension $2s$. For $j>1$, write $D$ for the direction of $A$ and regard an array as $2s$ rows by fixing its first index. Define
+\[
+ D_i=\{z_i:z\in D,\ z_1=\cdots=z_{i-1}=0\}.
+\]
+Successively taking kernels gives $\sum_i\dim D_i=\dim D$. Thus at least $s$ rows have $\dim D_i\le s^{j-1}$. Fix a set $S$ of $s$ such rows.
+
+Choose a vector $v$ for which $f(v,\cdot)$ is nonzero. Expose all batches except the first, and let $Y$ be their array for $f(v,\cdot)$. By induction, the probability that $Y\in D_i$ for any $i\in S$ is at most $2s B_{j-1}(s)q^{-s}$. Otherwise shift the first inputs $x_{1,i}$ for $i\in S$ by independent multiples $t_i v$. For fixed original inputs at most one of the $q^s$ choices of the scalars can put the array in $A$. Indeed, subtracting two successful arrays at the first row on which the scalars differ would put a nonzero multiple of $Y$ in that $D_i$. Averaging over the shifts leaves the original uniform law unchanged and costs at most $q^{-s}$ more.
+\end{proof}
+
+Keeping just the chosen rows in the union bound gives the smaller recursive constant $1+s B_{j-1}(s)$. The displayed version permits shifting on all the small rows, which is convenient for finite counting.
+
+\section{Detecting the lower central term}\label{detect}
+
+Let $F$ be a finite $p$-group and let another finite $p$-group $P$ permute a set of $N$ slots in $R$ orbits. Let $T$ be an auxiliary finite $p$-group. In $E=(F^N\rtimes P)\times T$ put
+\[
+ K=\gamma_j(F)^N,\qquad V=\gamma_j(F)/\big(\gamma_{j+1}(F)\gamma_j(F)^p\big),
+ \qquad e=\dim_{\Fp} V .
+\]
+Here $D^p$ denotes the subgroup generated by $p$th powers in $D$. Put $U=F/\Phi(F)$, where $\Phi(F)=F^p[F,F]$ is the Frattini subgroup. A simple commutator of weight one means the input itself.
+
+\begin{lemma}\label{witness}
+The left-normed commutator of weight $j$ induces a multilinear map $f:U^j\to V$ whose values span $V$. In particular $e\le d(F)^j$.
+
+Suppose that $H\le E$ maps onto $P$ and that $H\cap F^N$ maps onto $F$ at every slot. If $H$ fails to contain $K$, then there are functionals $\lambda_O\in V^*$ indexed by the $P$-orbits, at least one nonzero, such that
+\begin{equation}\label{orbitfunctional}
+ \sum_O\lambda_O\left(\sum_{z\in O}\overline{w_z}\right)=0
+ \qquad(w\in H\cap K).
+\end{equation}
+The bar denotes the class in $V$.
+\end{lemma}
+
+\begin{proof}
+The commutator identities used in Lemma~\ref{nilcost} give additivity in each variable modulo $\gamma_{j+1}(F)$. For example, in the inductive step, a discrepancy of weight $j$ in the first $j-1$ inputs disappears on taking the final commutator modulo $\gamma_{j+1}$. Each partial homomorphism to the elementary abelian group $V$ kills $\Phi(F)$. The definition of the lower central series gives spanning by induction. A basis of $U$ has $d(F)$ elements by the Frattini criterion, giving the bound.
+
+If $M=H\cap K$ is proper in $K$, some nonzero homomorphism $K\to\Fp$ kills $M$, by putting $M$ in a maximal subgroup of the finite $p$-group $K$. The space of these homomorphisms, including zero, is $H$-invariant. The $p$-group $H$ fixes a nonzero vector in it. Restrict this fixed character to a slot. Conjugation by $H\cap F^N$ there realizes all inner automorphisms of $F$, so the restriction kills $[\gamma_j(F),F]=\gamma_{j+1}(F)$, as well as $p$th powers. The resulting functional on $V$ is unchanged under inner conjugation. The rest of the action of $H$ permutes the slots through $P$. Thus the functionals are constant along its orbits, giving~\eqref{orbitfunctional}.
+\end{proof}
+
+\begin{proposition}\label{detection}
+Let $H$ be generated by $k$ independent uniform elements of $E$. Fix positive integers $j,s$ with $u=k-2sj\ge0$ and $Re\le s^j$. Then the probability that $H$ fails either to map onto $P\times T$ or to contain $K$ is at most
+\begin{equation}\label{fail}
+ p^{d(P\times T)-u}+N p^{d(F)-2sj}
+      +R(p^e-1)B_j(s)p^{-s}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For a finite $p$-group $D$, a list of $u$ independent uniform elements fails to generate with probability at most $p^{d(D)-u}$. Every failing list is killed by a nonzero linear form on $D/\Phi(D)$. Apply this first to the images of the initial $u$ elements in $P\times T$.
+
+On success, expose these initial elements and the $P\times T$ images of all remaining elements. For each remaining element, multiply on the right by the inverse of a word in the initial elements with the same projected image. The resulting $2sj$ columns in $H\cap F^N$ are independent and uniform in $F^N$ conditionally on everything exposed. Indeed, each multiplication bijects its original coset onto the kernel. With failure probability at most the second term of~\eqref{fail} these columns generate $F$ on every slot. We bound the next event under the independent column law, without conditioning on this additional success.
+
+Divide the columns into $j$ batches of size $2s$. Take all weight-$j$ commutators using one column from each batch in order. They belong to $H\cap K$. At slot $z$, reducing their entries to $V$ gives the array of the map $f$ from Lemma~\ref{witness} on independent uniform inputs from $U$. Write $Z_O$ for the sum of these $V$-valued arrays over $z\in O$. A failure of containment on the preceding success events forces a relation
+\[
+ \sum_O\lambda_O(Z_O)=0
+\]
+between scalar arrays.
+
+Fix an orbit $O$ and a nonzero $\lambda\in V^*$. A relation using this coefficient puts $\lambda(Z_O)$ in the span of the scalar coordinate arrays from the other orbits. That space has dimension at most $(R-1)e$. Condition on all columns outside one fixed slot of $O$, including the other slots of $O$. The remaining variable part is the array for the nonzero multilinear form $\lambda f$. The translate and the target space are fixed. Lemma~\ref{anticon} bounds the conditional probability by $B_j(s)p^{-s}$. A union bound over $R(p^e-1)$ choices gives the last term of~\eqref{fail}. If $V=0$, the witness is already impossible.
+\end{proof}
+
+The union bound above pays for the choice of one nonzero coefficient. Counting entire lists of coefficients would cost $p^{Re}$ and defeat the estimate precisely when the orbit calculation matters.
+
+\section{The recovery profile}\label{profileproof}
+
+We first compare the terms in the two finite estimates. A useful feature of the proof is that different bounds control the two sides.
+
+\begin{proof}[Proof of Theorem~\ref{powers}]
+Work on a fixed finite projection~\eqref{split}, using the notation before it. Write $k=k_n$. Since $p^d=o(m)$, we have $\size P=o(n)$ uniformly in the position $\ell$ in the interval. If $j>1$ then $(j-1)\rho<1$. It follows that
+\begin{equation}\label{uppererror}
+ \ell\sum_{r=1}^{j-1}(k|P|)^r=o(p^n).
+\end{equation}
+For $j=1$ this sum is empty. By Lemma~\ref{nilcost} the optimal log order in the projection is at most
+\[
+ \size{P\times T}+N\size{\gamma_j(W_\ell)}+o(p^n).
+\]
+We claim that the first two terms give a lower bound for the random log order almost surely for all sufficiently large $n$.
+
+Choose $s_n=\lfloor k/(4j)\rfloor$ and reserve $u=k-2s_n j\ge k/2$ elements for the top. We have $d(W_\ell)\le \ell$ and $e\le \ell^j$. By~\eqref{top} and $j\rho\ge1$,
+\begin{equation}\label{critical}
+ \frac{Re}{s_n^j}
+ \le C_{c,j}\frac{p^{m-h}\ell^j}{p^{j\rho n}}
+ \le C_{c,j} p^{-h} \ell^j p^{-\ell}\longrightarrow0 .
+\end{equation}
+The function $\ell^j p^{-\ell}$ is bounded for fixed $j$, and $h\to\infty$. At $j\rho=1$ and bounded $\ell$, replacing $R$ by $N$ would remove the vanishing factor $p^{-h}$ in this argument. It is enough that the earlier active interval produced large orbits, even though it contributes negligibly to~\eqref{uppererror}.
+
+Proposition~\ref{detection} now applies. Its failure bounds are summable over $n$. In the first term $d(P\times T)=O(n p^d)=p^{o(n)}$ or smaller. In the second, $N\le p^n$ and $d(F)\le n$. In the third, the logarithm of the factor preceding $p^{-s_n}$ is $O_j(n^j+\log s_n)$ when the term is nonzero. Both $s_n$ and $u$ grow exponentially in $n$. By Borel--Cantelli the random subgroup eventually contains $K$ and surjects onto $P\times T$. This proves the claimed lower bound by multiplying the orders of the kernel and image.
+
+Since $|E|=|P\times T|\,|W_\ell|^N$, the normalized loss in this projection for either choice of generators equals
+\begin{equation}\label{projectedloss}
+ \frac N{L_n}\idx{W_\ell}{\gamma_j(W_\ell)}+o(1)
+   =\frac{a_*D_j(\ell)}{1-p^{-n}}+o(1).
+\end{equation}
+The deterministic maximum projects to at most the maximum on the projection. It also attains at least that projected value by lifting a generating list. For the random sequence the projected inputs have the required Haar law. The discrepancy between the full loss and the projected loss is between zero and the normalized log order of the projection kernel, hence at most the omitted mass in~\eqref{tail}. Take an increasing countable exhaustion by finite families. This proves~\eqref{profile} since $a_*\to a$ for either parity and $0\le D_j(\ell)\le1$.
+
+For simultaneous validity, intersect the probability-one events for positive rational $c,\rho$. For any other pair of parameters, sandwich $k_n$ between two rational choices with the same $j$. At the endpoints $\rho=1/j$ keep that exponent fixed. Monotonicity of the generated order in the list length gives the assertion.
+
+For fixed $j$, $D_j(\ell)\to0$ as $\ell\to\infty$. Every positive integer $\ell$ recurs infinitely often, giving the stated cluster set. If $j=1$ the loss vanishes. Otherwise let $s=\lceil\log_p j\rceil$. Up to $\ell=s$ we have $D_j(\ell)=1-p^{-\ell}$. For $\ell\ge s$,
+\[
+ D_j(\ell+1)-D_j(\ell)=(p-1)p^{-\ell-1}
+ \left(j-1-(p-1)\sum_{r<\ell}\min\{p^r,j-1\}\right).
+\]
+At $\ell=s$ the parenthesis is $j-p^s\le0$, and it decreases strictly thereafter. Thus the peak is $1-p^{-s}$, with a tie at $s+1$ exactly when $j=p^s$. Subtracting $a$ times this peak from $\alpha$ gives $b+a p^{-s}$.
+
+Finally, for $k_n\ge3$ with $\log_p k_n=o(n)$, the first three random elements already give lower and upper limits $b,\alpha$ by Theorem~\ref{spectrum}. Corollary~\ref{small} and the upper bound $\delta_n(G)$ give the opposite inequalities even for the optimum. This also proves simultaneous validity in this range.
+\end{proof}
+
+\begin{remark}\label{bands}
+The proof gives the same formula for integer sequences beyond constant multiples. With $h$ as in~\eqref{top}, it suffices for a fixed $j$ that
+\[
+ k_n^j p^{h-n}\longrightarrow\infty,\qquad
+ \limsup_n (j-1)\frac{\log_p k_n}{n}<1 .
+\]
+Indeed $h=o(n)$, so the first condition gives exponential growth and still forces~\eqref{critical} to tend to zero. The second gives~\eqref{uppererror}. In particular one can divide $p^{n/j}$ by $p^{h/(2j)}$ without changing the profile. For a specified sequence the random estimate also holds for fresh lists at each depth, since its proof uses only summability.
+\end{remark}
+
+\section{The threshold over all closed subgroups}\label{threshold}
+
+\begin{proof}[Proof of Theorem~\ref{universal}]
+For a fixed closed $G\le W$, Theorem~5 of~\cite{av} gives
+\[
+ \idx{G_n}{G_n'}=o(p^n).
+\]
+Indeed the finite image of the commutator subgroup is $G_n'$. Hence $d(G_n)\le\idx{G_n}{G_n'}=o(p^n)$ by the Frattini criterion. If $k_n\ge c p^n$ eventually for some $c>0$, the probability of failing to generate $G_n$ is at most $p^{d(G_n)-k_n}$, summable in $n$. This proves the second assertion. Its implication for the maximum follows immediately.
+
+Conversely, suppose $\liminf_n k_n/p^n=0$. Use two disjoint families of mass $1/2$ each and $b=0$. Choose the cuts recursively. Given $d=m_{i-1}$, take $m_i=n_i-1$ so late that
+\begin{equation}\label{cutchoice}
+ \frac{k_{n_i}p^{L_d}}{p^{n_i}}\le 2^{-i}.
+\end{equation}
+There are arbitrarily large choices since $d$ is fixed at this step. We can impose all the earlier requirements on the cuts too.
+
+On any fixed finite projection, apply Lemma~\ref{nilcost} at $n_i$ with $\ell=1$, $F=C_p$ and $j=2$. The term $K$ is trivial. Because $|P|\le p^{L_d}$, the gain over the log order of $P\times T$ is at most $k_{n_i}p^{L_d}=o(p^{n_i})$. The base that is available has log order $a_*p^{n_i-1}$. The loss on the full group is at least the projected loss. Exhaust both families to obtain
+\[
+ \liminf_i\left(\delta_{n_i}(G)-M_{n_i}(G,k_{n_i})\right)
+ \ge \frac{p-1}{2p}.
+\]
+This contradicts the third condition and proves the theorem.
+\end{proof}
+
+For the groups constructed above the following criterion is exact.
+
+\begin{corollary}\label{deep}
+Some choice of cuts in Section~\ref{construction} with $a=1/2$, $b=0$ gives $\liminf_n M_n(G,k_n)=0$ if and only if $\liminf_n\log_p(k_n+1)/n=0$.
+\end{corollary}
+
+\begin{proof}
+If the latter lower limit is positive, the list length eventually dominates $\lfloor p^{\rho n}\rfloor$ for some $\rho>0$. Theorem~\ref{powers} gives a positive lower bound for every choice of cuts satisfying the requirements of Section~\ref{construction}.
+
+For the converse choose $n_i=m_i+i$ recursively. With $d=m_{i-1}$ already fixed, require $n_i$ large enough that the previous cut conditions hold, $m_i>m_{i-1}+i$, and
+\[
+ p^i\big(\log_p(k_{n_i}+1)+L_d+1\big)\le n_i/2 .
+\]
+The hypothesis permits this. Now $\ell=i$ at depth $n_i$. Apply Lemma~\ref{nilcost} with $j=p^{i-1}+1$ and $K=1$ on a fixed finite projection. The final sum including its prefactor is bounded by $i p^{i-1}p^{n_i/2}=o(p^{n_i})$. The inactive part and the top together have log order at most $L_{m_i}$, whose normalized contribution tends to zero. Use~\eqref{tail} to conclude.
+\end{proof}
+
+\section{The metric calculation and verification}\label{verification}
+
+We include the argument connecting level densities to metric dimension, since the distinction between a finitely generated subgroup and its closure matters here. This is the subgroup formula of~\cite{bs} in our setting.
+
+\begin{proposition}\label{metric}
+For every closed $D\le W$, $\dim_{\rm H}D=\lo(D)$ in the metric of Section~\ref{intro}.
+\end{proposition}
+
+\begin{proof}
+Write $r_n=p^{-L_n}$. At depth $n$ the fibers of $D\to D_n$ cover $D$ by $|D_n|$ sets of diameter at most $r_n$. If $d>\lo(D)$, there are arbitrarily large $n$ with $|D_n|r_n^d\le1$. These covers give finite $d$-dimensional Hausdorff measure.
+
+Conversely suppose $0<d<\lo(D)$. For some $m$, $|D_n|^{-1}\le r_n^d$ for every $n\ge m$. Normalized Haar measure $\mu$ on $D$ gives each level-$n$ fiber mass $|D_n|^{-1}$ by translation invariance. Every subset of diameter at most $r_n$ lies in one such fiber. If its diameter is strictly smaller than $r_n$, it lies in one level-$(n+1)$ fiber since there are no distances strictly between $r_{n+1}$ and $r_n$. Thus for any set $S\subseteq D$ of diameter at most $r_m$,
+\[
+ \mu^*(S)\le(\operatorname{diam}S)^d.
+\]
+Indeed a positive diameter is one of the radii, and a singleton has mass at most $r_n^d$ for every $n\ge m$. Here $\mu^*$ denotes outer measure. Countable covers give positive $d$-dimensional Hausdorff measure. This proves the lower bound, including the vacuous case $\lo(D)=0$.
+\end{proof}
+
+The accompanying Lean~4 development starts with triangular translations on rays and constructs the finite restriction maps and their inverse-limit topology. It proves the label count, the orbit estimate and the schedule bound of Section~\ref{elementary}. It then constructs the metric with radii $r_n$, proves compactness by the product of the finite label spaces and establishes Proposition~\ref{metric} using the Hausdorff dimension in mathlib. In \texttt{HausdorffProof.lean}, the theorem \texttt{Alternating.metric\_counterexample} proves Theorem~\ref{negative} for every prime, including the closure of every finite tuple.
+
+The theorem \texttt{Batch.anti\_concentration} proves Lemma~\ref{anticon} over every finite field. The spectra, the group-theoretic deduction of Proposition~\ref{detection} and the growing-list theorems are proved in the text.
+
+The accompanying finite checks compute lower central indices from permutation generators for the groups in Table~\ref{indices}. For an independent test of the orbit calculation, take $W_3=(W_2\times W_2)\rtimes C_2$ at $p=2$. Enumerate one lift of the transposition and two ordered base elements $x,y$. Each of the $64^3$ resulting marked triples is tested by direct generation. The commutator $[x,y]$ lies in $K=W_2'\times W_2'\cong C_2^2$. In all $122\,880$ cases where its coordinate sum is nonzero, the group contains $K$, as the commutator and its conjugate span $K$. Among the remaining triples, $126\,528$ contain $K$ and $12\,736$ do not. This illustrates why the absence of a relation in Proposition~\ref{detection} suffices without being necessary.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ccl}
+\toprule
+$p$&$\ell$&$\idx{W_\ell}{\gamma_j(W_\ell)}$ for successive $j$ through the trivial term\\
+\midrule
+$2$&$1$&$0,1$\\
+$2$&$2$&$0,2,3$\\
+$2$&$3$&$0,3,5,6,7$\\
+$2$&$4$&$0,4,7,9,11,12,13,14,15$\\
+$3$&$2$&$0,2,3,4$\\
+$5$&$2$&$0,2,3,4,5,6$\\
+\bottomrule
+\end{tabular}
+\caption{Indices computed by iterated normal closure of commutators.}\label{indices}
+\end{table}
+
+\section*{Acknowledgment}
+Zirun Nie set the research objective of solving published problems and requested precise proofs and reproducible checks. Astra, the OpenAI Codex assistant, identified the questions, constructed the examples, derived the recovery estimates, wrote the manuscript and verification code, and ran the finite tests and Lean checks.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{av} M. Abért and B. Virág, Dimension and randomness in groups acting on rooted trees, \emph{J. Amer. Math. Soc.} 18 (2005), 157--192. \href{https://doi.org/10.1090/S0894-0347-04-00467-9}{doi:10.1090/S0894-0347-04-00467-9}. Numbering as in \href{https://arxiv.org/pdf/math/0212191\#page=25}{arXiv:math/0212191}.
+\bibitem{bs} Y. Barnea and A. Shalev, Hausdorff dimension, pro-$p$ groups, and Kac--Moody algebras, \emph{Trans. Amer. Math. Soc.} 349 (1997), 5073--5091. \href{https://doi.org/10.1090/S0002-9947-97-01918-1}{doi:10.1090/S0002-9947-97-01918-1}.
+\bibitem{bhhkk} A. Bhrushundi, P. Harsha, P. Hatami, S. Kopparty and M. Kumar, On multilinear forms: bias, correlation, and tensor rank, \emph{APPROX/RANDOM 2020}, LIPIcs 176 (2020), article 29. \href{https://doi.org/10.4230/LIPIcs.APPROX/RANDOM.2020.29}{doi:10.4230/LIPIcs.APPROX/RANDOM.2020.29}.
+\bibitem{fgu} J. Fariña-Asategui, O. Garaialde Ocaña and J. Uria-Albizuri, On finitely generated Hausdorff spectra of groups acting on rooted trees, \emph{Trans. Amer. Math. Soc.}, \href{https://doi.org/10.1090/tran/9848}{doi:10.1090/tran/9848}. See Corollary~E of \href{https://arxiv.org/pdf/2504.11948v1\#page=5}{arXiv:2504.11948v1}.
+\bibitem{pair} Z. Nie, \emph{Two random generators in the iterated wreath power of a cyclic group of prime order}, preprint, version 1.0 (2026). \href{https://github.com/GhoulRabbit/random-pairs-rooted-trees/tree/a2172f7bfbd7ea6e867b06e0f0595ecc99a5574e}{Versioned manuscript and sources}.
+\bibitem{weir} A. J. Weir, The Sylow subgroups of the symmetric groups, \emph{Proc. Amer. Math. Soc.} 6 (1955), 534--541. \href{https://doi.org/10.2307/2033425}{doi:10.2307/2033425}.
+\end{thebibliography}
+\end{document}
