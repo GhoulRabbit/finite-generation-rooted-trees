@@ -1,15 +1,11 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,fontspec,unicode-math}
 \usepackage{microtype}
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -28,13 +24,21 @@
 \newcommand{\hi}{\overline{\delta}}
 \newcommand{\ProbFail}{\mathsf{P}_{\rm fail}}
 \hypersetup{pdftitle={Finite generation and Hausdorff dimension in closed groups of tree automorphisms},pdfauthor={Zirun Nie}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\tolerance=1800
+\setlength{\emergencystretch}{4em}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries Finite generation and Hausdorff dimension\\in closed groups of tree automorphisms\par}
-\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
-{\small 16 December 2026 \quad Version 1.0}\par
+{\fontsize{19bp}{23bp}\selectfont\bfseries Finite generation and Hausdorff dimension\\ in closed groups of tree automorphisms\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 16 December 2026
 \end{center}
-
 \noindent\textbf{Abstract.}
 For every prime $p$ we construct a closed subgroup of the infinite iterated wreath power of $C_p$ of strong Hausdorff dimension $1/p$ in which the closure of every finitely generated subgroup has Hausdorff dimension zero. This disproves Conjecture~7.6 of Abért and Virág and answers their Question~7.7 in the negative. An alternating choice of the subtrees in which local permutations may vary keeps the number of parameters per level constant as a fraction of the total. Long intervals of inactivity force all short generating tuples to repeat their finite actions. We compute the joint spectrum of lower and upper dimensions for a family of these examples. We also determine how much of the level quotient can be recovered by $p^{\rho n}$ generators at depth $n$. The optimal and the almost sure answers agree to first order, including at each critical exponent. The losses are given by the indices of the lower central series of finite wreath powers.
 
