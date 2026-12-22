@@ -35,12 +35,12 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.82rem;line-height:1.4
 <h2>Abért and Virág’s Conjecture 7.6 and Question 7.7</h2>
 <p>Does every closed subgroup of the infinite iterated wreath product of C_p contain a topologically finitely generated subgroup of the same Hausdorff dimension? Does a random pair attain it almost surely?</p>
 <p>Both answers are negative. See <a href="https://arxiv.org/pdf/math/0212191#page=25">the original questions on page 25</a>. A <a href="https://ghoulrabbit.github.io/random-pairs-rooted-trees/">separate preprint on Conjecture 7.3</a> treats random pairs in the ambient group.</p>
-<h2>How much dimension survives finite generation?</h2>
+<h2>Hausdorff dimension under finite generation</h2><p>How much dimension survives finite generation?</p>
 <p>Let W be the infinite iterated wreath product of Cₚ acting on the rooted p-ary tree, with the distance between two elements first differing at depth n+1 equal to 1/|Wₙ|. Write Lₙ = (pⁿ−1)/(p−1). For every prime p there is a closed subgroup G with logₚ|Gₙ| = Lₙ₋₁ for every n ≥ 1. Its strong dimension is 1/p. For every finite subset of G the closure of the generated subgroup has Hausdorff dimension zero. The construction in Section 2 is independent of random generation results.</p>
 <p>For any nonnegative <i>a</i> and <i>b</i> with 2<i>a</i>+<i>b</i> ≤ 1, another family has strong dimension <i>a</i>+<i>b</i>. Every pair of lower and upper dimensions 0 ≤ <i>x</i> ≤ <i>y</i> ≤ <i>a</i>+<i>b</i> occurs in a closed subgroup. Exactly those pairs with <i>x</i> ≤ <i>b</i> occur in finitely generated ones. Three generators suffice for each such pair.</p>
 <p>At depth <i>n</i>, how much can a list of ⌊<i>cp</i><sup>ρ<i>n</i></sup>⌋ elements generate? Theorem 1.3 gives the full asymptotic profile, including the critical values ρ = 1/<i>j</i>. Theorem 1.4 gives the sharp universal threshold for recovery across all closed groups.</p>
 <section lang="zh-CN">
-<h2>每个闭子群都含有同维的有限生成子群吗</h2>
+<h2>闭子群中同维有限生成子群的存在性</h2>
 <p>在有根 p 叉树的自同构群的 Sylow pro-p 子群中，每个闭子群都含有同豪斯多夫维数的拓扑有限生成子群吗？两个随机元素能以概率一达到这个维数吗？</p>
 <p>二叉树上，在每一层只让左半棵树或右半棵树的顶点自由翻转。每层恰好留下半数选择，闭群各层的归一化对数阶就趋于二分之一。一侧停得越久，重新放开时可用的翻转越多。可一份固定长度的生成元名单在这一侧的每条轨道上只会给出有限多种动作，许多翻转被迫同步。反复拉长两次切换之间的间隔，就能使每个有限生成子群的维数都降到零。</p>
 <p>对每个素数 p，构造得到的闭群维数为 1/p。每个有限生成子群的闭包维数都是零，任取一对元素也一样。原问题 7.6 和 7.7 因此都得到否定回答。</p>
@@ -58,6 +58,6 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.82rem;line-height:1.4
   url = {https://ghoulrabbit.github.io/finite-generation-rooted-trees/}
 }</pre></details>
 </main>
-<footer>Zirun Nie set the research objective and requested reproducible checks. Astra, the OpenAI Codex assistant, identified the questions, developed the arguments, wrote the paper and code, and ran the checks.</footer>
+<footer>I set the research objective and requested reproducible checks. Astra, an AI assistant from OpenAI, identified the questions, developed the arguments, wrote the paper and code, and ran the checks.</footer>
 </body>
 </html>

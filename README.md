@@ -12,7 +12,9 @@ Theorem 1.1 gives negative answers to [both questions](https://arxiv.org/pdf/mat
 
 Let W be the infinite iterated wreath product of Cₚ acting on the rooted p-ary tree, with the distance between two elements first differing at depth n+1 equal to 1/|Wₙ|. Write Lₙ = (pⁿ−1)/(p−1). For every prime p there is a closed subgroup G with logₚ|Gₙ| = Lₙ₋₁ for every n ≥ 1. Its strong dimension is 1/p. For every finite subset of G the closure of the generated subgroup has Hausdorff dimension zero. The construction in Section 2 is independent of random generation results.
 
-## How much dimension survives finite generation?
+## Hausdorff dimension under finite generation
+
+How much dimension survives finite generation?
 
 Fix a,b ≥ 0 with 2a+b ≤ 1. Theorem 1.2 constructs a closed G of strong dimension α = a+b. Write (x,y) for lower and upper dimension in W. Every pair 0 ≤ x ≤ y ≤ α occurs in a closed subgroup of G. A pair in this triangle occurs in a finitely generated closed subgroup exactly when x ≤ b. Three generators suffice, and an independent Haar triple in G gives (b,α) almost surely.
 
@@ -34,7 +36,7 @@ Run `python checks/exact.py` with Python 3.10 or later from the repository root 
 
 Compile `paper.tex` twice with XeLaTeX, Times New Roman and TeX Gyre Termes Math installed.
 
-Zirun Nie set the research objective and requested reproducible checks. Astra, the OpenAI Codex assistant, identified the questions, constructed the examples, derived the estimates, wrote the manuscript and code and ran the checks. This is a research preprint.
+I set the research objective and requested reproducible checks. Astra, an AI assistant from OpenAI, identified the questions, constructed the examples, derived the estimates, wrote the manuscript and code and ran the checks. This is a research preprint.
 
 ## Citation
 
