@@ -42,7 +42,7 @@
 \noindent\textbf{Abstract.}
 For every prime $p$ we construct a closed subgroup of the infinite iterated wreath power of $C_p$ of strong Hausdorff dimension $1/p$ in which the closure of every finitely generated subgroup has Hausdorff dimension zero. This disproves Conjecture~7.6 of Abért and Virág and answers their Question~7.7 in the negative. An alternating choice of the subtrees in which local permutations may vary keeps the number of parameters per level constant as a fraction of the total. Long intervals of inactivity force all short generating tuples to repeat their finite actions. We compute the joint spectrum of lower and upper dimensions for a family of these examples. We also determine how much of the level quotient can be recovered by $p^{\rho n}$ generators at depth $n$. The optimal and the almost sure answers agree to first order, including at each critical exponent. The losses are given by the indices of the lower central series of finite wreath powers.
 
-\section{Three questions about the same tree}\label{intro}
+\section{Finite generation and dimension in rooted tree groups}\label{intro}
 
 Let $p$ be prime. Write $W$ for the group of automorphisms of the rooted $p$-ary tree which act at every vertex by translations of $\Fp$. This is the group $\Gamma(p)$ of Abért and Virág~\cite{av}. The finite image $W_n$ on words of length $n$ has
 \[
@@ -72,7 +72,7 @@ For the binary tree, imagine putting a switch at each depth below the root. The 
 
 The distinction between the ambient group and its closed subgroups is essential here. Conjecture~7.3 in~\cite{av} concerns $W$ itself. A separate preprint~\cite{pair} treats that problem. Our negative result uses neither a random generation theorem nor any result from that preprint. The positive results for regular branch groups and full iterated wreath products in~\cite{fgu} use substantial structure. The group in Theorem~\ref{negative} fixes the first level pointwise. The finite order formula and the entire dimension assertion of this theorem are formalized in Lean~4.
 
-\subsection*{Which dimensions survive finite generation?}
+\subsection*{Hausdorff dimensions of finitely generated subgroups}
 For a closed $G\le W$, let $\mathcal S(G)$ be the set of pairs $(\lo(H),\hi(H))$ for closed $H\le G$, and $\mathcal S_{\rm fg}(G)$ the subset obtained by imposing finite generation on $H$. We always measure dimensions in $W$.
 
 \begin{theorem}\label{spectrum}
@@ -86,7 +86,7 @@ Three generators suffice for every point in the second set. If $\alpha>0$, they 
 
 In particular, every prescribed strong dimension $0<\alpha\le1/2$ is compatible with the vanishing of the entire finitely generated Hausdorff spectrum. In the same example, finitely generated subgroups can attain every upper dimension up to $\alpha$.
 
-\subsection*{How many generators recover the missing size?}
+\subsection*{Generator bounds for dimension recovery}
 For a finite group $E$, let $d(E)$ denote its least number of generators. Put
 \[
  M_n(G,k)=\frac1{L_n}\max_{\substack{H\le G_n\\ d(H)\le k}}\size H ,
@@ -535,7 +535,7 @@ $5$&$2$&$0,2,3,4,5,6$\\
 \end{table}
 
 \section*{Acknowledgment}
-Zirun Nie set the research objective of solving published problems and requested precise proofs and reproducible checks. Astra, the OpenAI Codex assistant, identified the questions, constructed the examples, derived the recovery estimates, wrote the manuscript and verification code, and ran the finite tests and Lean checks.
+I set the research objective of solving published problems and requested precise proofs and reproducible checks. Astra, an AI assistant from OpenAI, identified the questions, constructed the examples, derived the recovery estimates, wrote the manuscript and verification code, and ran the finite tests and Lean checks.
 
 \begin{thebibliography}{9}
 \raggedright
