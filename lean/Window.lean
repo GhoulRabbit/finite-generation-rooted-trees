@@ -52,7 +52,7 @@ theorem small_orbits [Fact (1 < p)] {G : Subgroup (W p)} (hg : G ≤ colorGroup 
     | succ j =>
       have nn : (0 : ZMod p) ≠ 1 := by
         have : 1 < p := Fact.out
-        letI : Fact (1 < p) := ⟨this⟩
+        let : Fact (1 < p) := ⟨this⟩
         exact zero_ne_one
       apply frozen hg _ _ j (by omega)
       rw [hu,paint,win.2.1 j (by omega) (by omega)]

@@ -43,7 +43,7 @@ theorem Causal.iff_take {f : Ray p → Ray p} (hf : Causal f)
   · intro h
     have hh (i : ℕ) (hi : i < n) : x i = y i := by
       induction i using Nat.strong_induction_on with
-      | h i ih =>
+      | ind i ih =>
         have w : take i x = take i y := by
           funext j
           exact ih j j.isLt (lt_trans j.isLt hi)

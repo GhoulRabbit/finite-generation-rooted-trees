@@ -22,7 +22,7 @@ theorem labels_continuous (p : ℕ) [NeZero p] : Continuous (ofLabels (p:=p)) :=
   funext d
   exact full_read.mpr (table_fill (topTable n d)).symm
 
-def compactTree (p : ℕ) [NeZero p] : CompactSpace (W p) := by
+theorem compactTree (p : ℕ) [NeZero p] : CompactSpace (W p) := by
   have surj : Function.Surjective (ofLabels (p:=p)) := by
     intro x
     refine ⟨localDigit x, digits_unique ?_⟩

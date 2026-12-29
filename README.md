@@ -2,7 +2,9 @@
 
 Zirun Nie · Qiuzhen College, Tsinghua University · 16 December 2026 · Version 1.0
 
-[PDF](paper.pdf) · [Paper page](https://ghoulrabbit.github.io/finite-generation-rooted-trees/) · [XeLaTeX](paper.tex) · [Lean companion](lean/README.md) · [Axiom checks](lean/verification.txt)
+[PDF](paper.pdf) · [Paper page](https://ghoulrabbit.github.io/finite-generation-rooted-trees/) · [XeLaTeX](paper.tex) · [Lean companion](lean/README.md) · [Axiom checks](lean/verification-4.37.1.json)
+
+**Lean 4.37.1.** [`lean-v4.37.1`](https://github.com/GhoulRabbit/finite-generation-rooted-trees/tree/lean-v4.37.1) fixes the proof files and toolchain for this check. See [build instructions](lean/README.md) and the [Lean 4.19.0 snapshot](https://github.com/GhoulRabbit/finite-generation-rooted-trees/tree/8f6b76054cbfa02d2d24212085d41a90b28ca7c1). The manuscript remains at version 1.0. Its statements and the scope of the formalization are unchanged. Historical checksums and version-specific scripts apply to the original snapshot.
 
 ## Abért and Virág’s Conjecture 7.6 and Question 7.7
 

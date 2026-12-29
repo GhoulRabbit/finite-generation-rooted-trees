@@ -14,7 +14,7 @@ theorem rad_positive (p : ℕ) [Fact (1 < p)] (n : ℕ) : 0 < rad p n :=
   ENNReal.ofReal_pos.mpr (radius_pos p n)
 
 theorem rad_tends (p : ℕ) [Fact (1 < p)] : Tendsto (rad p) atTop (𝓝 0) := by
-  simpa only [ENNReal.ofReal_zero] using (ENNReal.continuous_ofReal.tendsto 0).comp (radius_tendsto p)
+  simpa only [ENNReal.ofReal_zero] using! (ENNReal.continuous_ofReal.tendsto 0).comp (radius_tendsto p)
 
 theorem rad_power (p : ℕ) [Fact (1 < p)] (n : ℕ) (d : ℝ) :
     rad p n ^ d = ((p : ℝ≥0∞) ^ ((cost p n : ℝ) * d))⁻¹ := by
@@ -41,7 +41,7 @@ theorem strict_view (G : Subgroup (W p)) (n : ℕ) (x y : G)
   have q := (radius_anti p).antitone (gap_min x.val y.val e ne)
   rw [Subtype.edist_eq,edist_dist] at h
   change ENNReal.ofReal (treeDist x.val y.val) < rad p n at h
-  rw [treeDist,dif_neg e] at h
+  rw [treeDist,dite_eq_right e] at h
   exact not_le_of_gt h (ENNReal.ofReal_le_ofReal q)
 
 variable [NeZero p]

@@ -21,8 +21,8 @@ theorem normalized_metric [Fact (1 < p)] [NeZero p] (x y : W p) (n : ℕ) :
 theorem subgroup_dimension [Fact (1 < p)] [NeZero p] (hp : Nat.Prime p)
     (G : Subgroup (W p)) (hg : IsClosed (G : Set (W p))) :
     dimH (G : Set (W p)) = ENNReal.ofReal (dimension G) := by
-  letI : CompactSpace G := isCompact_iff_compactSpace.mp hg.isCompact
-  have e := (isometry_subtype_coe (s:=(G : Set (W p)))).dimH_image Set.univ
+  let : CompactSpace G := isCompact_iff_compactSpace.mp hg.isCompact
+  have e := (isometry_subtypeVal (s:=(G : Set (W p)))).dimH_image Set.univ
   rw [Set.image_univ,Subtype.range_coe] at e
   exact e.trans (le_antisymm (upper_dim hp G) (lower_dim hp G))
 
@@ -35,8 +35,8 @@ theorem metric_counterexample (p : ℕ) (hp : Nat.Prime p) :
       0 < dimH (G : Set (W p)) ∧
       ∀ (k : ℕ) (x : Fin k → W p), (∀ i, x i ∈ G) →
         closedSpan x ≤ G ∧ dimH (closedSpan x : Set (W p)) = 0 := by
-  letI : Fact (1 < p) := ⟨hp.one_lt⟩
-  letI : NeZero p := ⟨hp.ne_zero⟩
+  let : Fact (1 < p) := ⟨hp.one_lt⟩
+  let : NeZero p := ⟨hp.ne_zero⟩
   obtain ⟨G,cl,eq,lim,dim,pos,zero⟩ := negative p hp
   have e := subgroup_dimension hp G cl
   refine ⟨G,cl,eq,lim,e.trans (congrArg ENNReal.ofReal dim),e.symm ▸ ENNReal.ofReal_pos.mpr pos,?_⟩

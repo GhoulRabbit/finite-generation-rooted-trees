@@ -2,19 +2,52 @@
 
 The Lean 4 theorem `Alternating.metric_counterexample` proves Theorem 1.1, including the exact orders expressed as normalized logarithms and the Hausdorff dimensions of the group and all its finitely generated closed subgroups. The library also proves Proposition 10.1 and the finite-field estimate in Lemma 6.1. The dimension spectra, the group-theoretic application of that estimate and the growing-list theorems are proved in the manuscript.
 
-## Rebuild
+Primality is the only local hypothesis of the final counterexample.
 
-Use Lean 4.19.0 and mathlib at the revision in `lakefile.toml`. From this directory the commands below install the pinned dependencies and check each file, with local object files built in a fresh temporary directory. If starting without mathlib objects, obtain them with the mathlib cache command or build them first.
+## Lean 4.37.1
+
+22 source files compiled with 0 warnings. The [record](verification-4.37.1.json) gives the source hashes, build order, warning counts and dependency revisions. The [toolchain](lean-toolchain) and [Lake configuration](lakefile.toml) fix Lean and [mathlib](https://github.com/leanprover-community/mathlib4/tree/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf).
+
+The following 24 declarations now depend on `Classical.choice`.
+
+* `Alternating.Causal.iff_take`
+* `Alternating.action`
+* `Alternating.color_closed`
+* `Alternating.digit_encode`
+* `Alternating.digits_unique`
+* `Alternating.encode_causal`
+* `Alternating.encode_injective`
+* `Alternating.extract_inj`
+* `Alternating.finish_inc`
+* `Alternating.full_read`
+* `Alternating.level_apply`
+* `Alternating.level_digits`
+* `Alternating.level_eq`
+* `Alternating.level_take`
+* `Alternating.ofLabels_apply`
+* `Alternating.onto`
+* `Alternating.prefix_iff`
+* `Alternating.read_take`
+* `Alternating.restrict_equal`
+* `Alternating.sparse_mem`
+* `Alternating.sparse_read`
+* `Alternating.table_fill`
+* `Alternating.take_extend`
+* `Alternating.view_onto`
+
+86 previously checked axiom sets are unchanged.
+
+The direct build used the default warning policy. The logs were checked separately for warnings. The earlier scripts and verification records refer to Lean 4.19.0. The current run used direct compilation and separate axiom checks.
+
+From this directory, with Elan, Git and Python 3.11 or later installed, run
 
 ```sh
 lake update
 lake exe cache get
-lake env python verify.py --report local-verification.txt
+python verify-4.37.1.py
 ```
 
-The verifier uses the Lean executable on the path unless supplied via `--lean`. The published run used a prebuilt mathlib directory on `LEAN_PATH`, the pinned compiler, two simultaneous local builds and no pre-existing local object files. It checks that every axiom named in each printed dependency list belongs to `propext`, `Classical.choice`, `Quot.sound`. See [the recorded run](verification.txt). Source hashes are for LF line endings.
-
-The audit also compares the local named theorem declarations with the names of the checked statements. All 22 local modules are checked, with 110 named results. No additional local hypotheses are supplied to the final counterexample beyond primality.
+The [rebuild script](verify-4.37.1.py) checks the pinned revisions and source hashes, compiles the files in a fresh directory and compares the axiom reports by name. Use `python verify-4.37.1.py --inputs-only` for a source and configuration check without compilation. For the original commands and evidence, check out the [Lean 4.19.0 snapshot](https://github.com/GhoulRabbit/finite-generation-rooted-trees/tree/8f6b76054cbfa02d2d24212085d41a90b28ca7c1).
 
 ## Correspondence with the manuscript
 

@@ -1,6 +1,10 @@
 import Orders
 import Mathlib.GroupTheory.GroupAction.Basic
-import Mathlib.GroupTheory.Perm.Support
+import Mathlib.GroupTheory.Perm.Support.Basic
+import Mathlib.GroupTheory.Perm.Support.Disjoint
+import Mathlib.GroupTheory.Perm.Support.Finset.Basic
+import Mathlib.GroupTheory.Perm.Support.Finset.Card
+import Mathlib.GroupTheory.Perm.Support.NoncommProd
 
 /-!
 All the coordinates that have the same marked images on a generating
@@ -44,7 +48,7 @@ theorem pack [Finite G] (Q : Type*) [Group Q] [Finite Q] {a : Fin k → G}
     {U : Type*} [Finite U] (f : G → U)
     (sep : ∀ g h : G, f g = f h → (∀ t : G →* Q, t g = t h) → g = h) :
     Nat.card G ≤ Nat.card U * Nat.card Q ^ (Nat.card Q ^ k) := by
-  letI : Finite (G →* Q) := Finite.of_injective (fun t : G →* Q => (t : G → Q))
+  let : Finite (G →* Q) := Finite.of_injective (fun t : G →* Q => (t : G → Q))
     (fun _ _ h => MonoidHom.ext (congrFun h))
   let F : G → U × ((G →* Q) → Q) := fun g => (f g,fun t => t g)
   have inj : Function.Injective F := by

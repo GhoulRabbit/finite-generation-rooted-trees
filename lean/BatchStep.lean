@@ -11,7 +11,7 @@ theorem fiber_sum_bound (P : Y → X → Prop) (B : I → Y → Prop) (r u : ℕ
     Nat.card {z : Y × X // P z.1 z.2} * r ≤
       (1 + Fintype.card I * u) * Nat.card (Y × X) := by
   classical
-  letI := Fintype.ofFinite Y
+  let := Fintype.ofFinite Y
   let f : {z : Y × X // P z.1 z.2} → (Σ y, {x // P y x}) :=
     fun z => ⟨z.val.1,z.val.2,z.property⟩
   have fi : Function.Injective f := by
@@ -26,7 +26,7 @@ theorem fiber_sum_bound (P : Y → X → Prop) (B : I → Y → Prop) (r u : ℕ
       have h := Finset.single_le_sum
         (f := fun j : I => if B j y then Nat.card X * r else 0)
         (fun _ _ => Nat.zero_le _) (Finset.mem_univ i)
-      simp only [if_pos hi] at h
+      simp only [ite_eq_left hi] at h
       exact (Nat.mul_le_mul_right r (Nat.card_le_card_of_injective _ Subtype.val_injective)).trans
         (h.trans (Nat.le_add_left _ _))
     · exact (g y (not_exists.mp hy)).trans (Nat.le_add_right _ _)

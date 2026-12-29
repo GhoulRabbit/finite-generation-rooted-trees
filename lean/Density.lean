@@ -77,7 +77,7 @@ theorem density_bound [NeZero p] [Fact (1 < p)] {H : Subgroup (W p)} {k i : ℕ}
 theorem zero_dim [NeZero p] (hp : Nat.Prime p) {H : Subgroup (W p)} {k : ℕ}
     (hg : H ≤ colorGroup (paint p (schedule p))) (hk : Generated H k) :
     dimension H = 0 := by
-  letI : Fact (1 < p) := ⟨hp.one_lt⟩
+  let : Fact (1 < p) := ⟨hp.one_lt⟩
   unfold dimension
   refine le_antisymm ?_ (le_liminf_of_le
     (isCoboundedUnder_ge_of_le _ (density_le hp H)) (Eventually.of_forall (density_nonneg H)))
@@ -101,7 +101,7 @@ theorem counterexample (p : ℕ) (hp : Nat.Prime p) :
       Tendsto (density G) atTop (𝓝 (1 / (p:ℝ))) ∧
       dimension G = 1 / (p:ℝ) ∧
       ∀ (H : Subgroup (W p)), H ≤ G → ∀ k, Generated H k → dimension H = 0 := by
-  letI : NeZero p := ⟨hp.ne_zero⟩
+  let : NeZero p := ⟨hp.ne_zero⟩
   let c := paint p (schedule p)
   have t := color_limit hp c
   have eq (n : ℕ) : density (colorGroup c) (n+1) = (cost p n : ℝ) / (cost p (n+1) : ℝ) := by

@@ -67,7 +67,7 @@ theorem dist_radius (x y : W p) (n : ℕ) :
   classical
   by_cases h : x = y
   · subst y; simp [identity_dist,(radius_pos p n).le]
-  rw [treeDist,dif_neg h]
+  rw [treeDist,dite_eq_right h]
   let t := gap x y h
   change radius p t ≤ radius p n ↔ _
   constructor
@@ -88,7 +88,7 @@ theorem dist_radius (x y : W p) (n : ℕ) :
 theorem separation (x y : W p) (h : treeDist x y = 0) : x = y := by
   classical
   by_contra e
-  rw [treeDist,dif_neg e] at h
+  rw [treeDist,dite_eq_right e] at h
   exact (radius_pos p _).ne' h
 
 theorem dist_positive (x y : W p) : 0 ≤ treeDist x y := by
@@ -105,7 +105,7 @@ theorem compare_dist (x y z w : W p) (h : ∀ n, level p n z = level p n w →
       level_digits.mp (h (i+1) (e ▸ rfl)) i (Nat.lt_succ_self _) u
     rw [e,t,identity_dist,identity_dist]
   · let t := gap z w e
-    have et : treeDist z w = radius p t := by rw [treeDist,dif_neg e]
+    have et : treeDist z w = radius p t := by rw [treeDist,dite_eq_right e]
     rw [et,dist_radius]
     exact h _ ((dist_radius _ _ _).mp et.le)
 
@@ -136,14 +136,14 @@ theorem level_nhds (x : W p) (s : Set (W p)) :
     rw [nhds_induced,nhds_discrete,Filter.comap_pure]
     rfl
   rw [H,Filter.mem_iInf_of_directed]
-  · simp only [Filter.mem_principal,Set.subset_def,Set.mem_setOf_eq]
+  · simp only [Filter.mem_principal,Set.subset_def,Set.mem_ofPred_eq]
     exact exists_congr (fun n => ⟨fun h y e => h y e.symm, fun h y e => h y e.symm⟩)
   · intro i j
     refine ⟨max i j,Filter.principal_mono.mpr ?_,Filter.principal_mono.mpr ?_⟩
     · exact fun y hy => restrict_equal y x (le_max_left _ _) hy
     · exact fun y hy => restrict_equal y x (le_max_right _ _) hy
 
-noncomputable def treeMetric (p : ℕ) [Fact (1 < p)] : MetricSpace (W p) :=
+@[instance_reducible] noncomputable def treeMetric (p : ℕ) [Fact (1 < p)] : MetricSpace (W p) :=
   MetricSpace.ofDistTopology treeDist identity_dist symmetric_dist sum_dist (by
     intro s
     rw [isOpen_iff_mem_nhds]

@@ -26,7 +26,7 @@ def factor (s : ℕ) : ℕ → ℕ
   | n+1 => 1 + 2*s*factor s n
 
 abbrev Form (K X : Type*) [Field K] [AddCommGroup X] [Module K X] (n : ℕ) :=
-  MultilinearMap K (fun _ : Fin n => X) K
+  MultilinearMap (RingHom.id K) (fun _ : Fin n => X) K
 
 def grid (f : Form K X n) (x : Fin n → Fin d → X) (i : Fin n → Fin d) :=
   f (fun r => x r (i r))

@@ -75,7 +75,7 @@ theorem sparse_mem (c : ℕ → ZMod p) (d : Label p) :
     simp [ofLabels_apply,sparseLabels]
   · intro x i hx
     have hu : take (i+1) x 0 ≠ c i := hx
-    simp only [ofLabels_apply,sparseLabels, if_neg hu,zero_add]
+    simp only [ofLabels_apply,sparseLabels, ite_eq_right hu,zero_add]
 
 theorem sparse_complete (c : ℕ → ZMod p) (g : W p) (h : g ∈ colorGroup c) :
     ∃ d, g = ofLabels (sparseLabels c d) := by

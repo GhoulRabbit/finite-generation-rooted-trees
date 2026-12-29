@@ -9,7 +9,7 @@ theorem fiber_measure {G Q : Type*} [Group G] [Group Q] [MeasurableSpace G]
     [MeasurableMul G] [Finite Q] (μ : Measure G) [μ.IsMulLeftInvariant] (hm : μ Set.univ = 1)
     (π : G →* Q) (hs : Function.Surjective π) (meas : ∀ x, MeasurableSet (π ⁻¹' {x}))
     (x : Q) : μ (π ⁻¹' {x}) = (Nat.card Q : ℝ≥0∞)⁻¹ := by
-  letI := Fintype.ofFinite Q
+  let := Fintype.ofFinite Q
   have eq (y : Q) : μ (π ⁻¹' {y}) = μ (π ⁻¹' {x}) := by
     obtain ⟨g,hg⟩ := hs (x*y⁻¹)
     rw [← measure_preimage_mul μ g (π ⁻¹' {x})]

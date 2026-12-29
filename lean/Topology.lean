@@ -8,7 +8,7 @@ open Filter Topology
 variable {p : ℕ}
 local instance discreteLevel (p n : ℕ) : TopologicalSpace (Equiv.Perm (Word p n)) := ⊥
 local instance discreteLevel' (p n : ℕ) : DiscreteTopology (Equiv.Perm (Word p n)) := ⟨rfl⟩
-def congruence (p : ℕ) : TopologicalSpace (W p) :=
+@[instance_reducible] def congruence (p : ℕ) : TopologicalSpace (W p) :=
   ⨅ n, TopologicalSpace.induced (level p n) inferInstance
 attribute [local instance] congruence
 

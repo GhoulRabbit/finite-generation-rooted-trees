@@ -9,17 +9,17 @@ attribute [local instance] treeMetric
 variable {p : ℕ} [Fact (1 < p)]
 
 theorem fiber_small (G : Subgroup (W p)) (n : ℕ) (i : imageAt n G) :
-    EMetric.diam (finiteView G n ⁻¹' {i}) ≤ rad p n := by
-  refine EMetric.diam_le fun x hx y hy => (finiteView_iff G n x y).mpr ?_
+    Metric.ediam (finiteView G n ⁻¹' {i}) ≤ rad p n := by
+  refine Metric.ediam_le fun x hx y hy => (finiteView_iff G n x y).mpr ?_
   exact (show finiteView G n x = i from hx).trans (Eq.symm hy)
 
 variable [NeZero p]
 
 theorem upper_dim (hp : Nat.Prime p) (G : Subgroup (W p)) :
     dimH (Set.univ : Set G) ≤ ENNReal.ofReal (dimension G) := by
-  letI := borel G
-  letI : BorelSpace G := ⟨rfl⟩
-  letI : ∀ n, Fintype (imageAt n G) := fun n => Fintype.ofFinite _
+  let := borel G
+  let : BorelSpace G := ⟨rfl⟩
+  let : ∀ n, Fintype (imageAt n G) := fun n => Fintype.ofFinite _
   apply dimH_le
   intro d hd
   by_contra! h
@@ -35,13 +35,13 @@ theorem upper_dim (hp : Nat.Prime p) (G : Subgroup (W p)) :
   have h₁ := Measure.hausdorffMeasure_le_liminf_sum (d:ℝ) (Set.univ : Set G)
     (rad p) (rad_tends p) U (Eventually.of_forall (fiber_small G))
     (Eventually.of_forall cover)
-  have h₂ : liminf (fun n => ∑ i, EMetric.diam (U n i) ^ (d:ℝ)) atTop ≤ 1 := by
+  have h₂ : liminf (fun n => ∑ i, Metric.ediam (U n i) ^ (d:ℝ)) atTop ≤ 1 := by
     refine liminf_le_of_frequently_le ?_ (isBoundedUnder_of_eventually_ge
       (Eventually.of_forall fun _ => bot_le))
     apply (hf.and_eventually (eventually_gt_atTop (0:ℕ))).mono
     rintro n ⟨he,hn⟩
     have a := Finset.sum_le_sum (s:=Finset.univ) (fun i _ =>
-      ENNReal.rpow_le_rpow (fiber_small G n i) d.property)
+      ENNReal.rpow_le_rpow (fiber_small G n i) d.val_nonneg)
     rw [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,← Nat.card_eq_fintype_card] at a
     exact a.trans (upper_ball hp G hn he)
   rw [hd] at h₁

@@ -24,7 +24,7 @@ theorem level_fiber_open (G : Subgroup (W p)) (n : ℕ) (a : imageAt n G) :
     ext x
     exact Subtype.ext_iff
   rw [eq]
-  exact (isOpen_discrete _).preimage ((level_continuous p n).comp continuous_subtype_val)
+  exact (isOpen_discrete _).preimage ((level_continuous p n).comp continuous_subtypeVal)
 
 theorem exact_mass (G : Subgroup (W p)) [CompactSpace G] [MeasurableSpace G] [BorelSpace G]
     (n : ℕ) (a : imageAt n G) :

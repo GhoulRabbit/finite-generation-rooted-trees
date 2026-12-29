@@ -75,7 +75,7 @@ theorem many_small (D : Submodule K (Fin (2*s) → V))
       _ = ∏ i, (if i ∈ Sᶜ then q^b+1 else 1) := by
         rw [← Finset.prod_filter,Finset.filter_mem_eq_inter,Finset.univ_inter]
       _ ≤ _ := by
-        apply Finset.prod_le_prod (fun _ _ => Nat.zero_le _)
+        apply Finset.prod_le_prod₀ (fun _ _ => Nat.zero_le _)
         intro i _
         split
         · next h =>
